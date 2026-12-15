@@ -48,20 +48,26 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:fontFamily="serif"
-            android:letterSpacing="0.35"
-            android:text="MERAKI"
+            android:fontFamily="sans-serif"
+            android:letterSpacing="0.18"
+            android:text="KREITTON-M"
             android:textColor="@color/alabaster"
             android:textSize="28sp"
             android:textStyle="bold" />
 
+        <View
+            android:layout_width="72dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="10dp"
+            android:background="@color/champagne" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:fontFamily="sans-serif"
-            android:letterSpacing="0.25"
-            android:text="HOTELS &amp; RESORTS"
+            android:letterSpacing="0.18"
+            android:text="TRAVEL &amp; HOSPITALITY"
             android:textColor="@color/champagne"
             android:textSize="11sp" />
 

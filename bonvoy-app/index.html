@@ -3,1146 +3,747 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5" />
-  <meta name="theme-color" content="#0A0D12" />
-  <title>Meraki Hotels &amp; Resorts</title>
+  <meta name="theme-color" content="#1C1C1E" />
+  <title>Kreitton-M</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #F8F7F4;
-      --bg-warm: #F2EFEB;
-      --surface: #FFFFFF;
-      --surface-2: #F7F5F2;
-      --ink: #1C1C1E;
-      --ink-muted: #6E6E73;
-      --ink-soft: #8A8A8E;
-      --line: #E8E4DF;
-      --line-light: #EFEBE6;
-      --coral: #C6A87C;
-      --coral-deep: #A8895B;
-      --coral-soft: #F8F3EC;
-      --gold: #C6A87C;
-      --gold-soft: #F8F3EC;
-      --green: #2E7D5B;
-      --green-soft: #EEF7F3;
-      --shadow: 0 2px 8px rgba(28,28,30,0.04), 0 8px 24px rgba(28,28,30,0.04);
-      --shadow-lg: 0 8px 30px rgba(28,28,30,0.08), 0 2px 8px rgba(28,28,30,0.04);
-      --radius: 16px;
-      --radius-sm: 12px;
-      --radius-xs: 10px;
-      --nav-h: 84px;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    :root{
+      --bg:#1C1C1E;
+      --bg-elev:#2A2A2D;
+      --bg-elev-2:#323236;
+      --bg-soft:#242426;
+      --text:#FFFFFF;
+      --muted:#A0A0A5;
+      --line:#3A3A3E;
+      --line-soft:#444448;
+      --coral:#E86C3A;
+      --coral-soft:rgba(232,108,58,0.14);
+      --white:#FFFFFF;
+      --shadow:0 8px 28px rgba(0,0,0,0.28);
+      --nav-h:78px;
+      --safe-top:env(safe-area-inset-top,0px);
+      --safe-bottom:env(safe-area-inset-bottom,0px);
+      --radius:16px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { margin: 0; padding: 0; background: #E8E4DF; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; color: var(--ink); overflow-x: hidden; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body { display: flex; justify-content: center; min-height: 100dvh; width: 100%; }
-    button { font: inherit; color: inherit; background: none; border: none; padding: 0; margin: 0; cursor: pointer; }
-    input { font: inherit; color: inherit; border: none; background: none; outline: none; }
-    img { display: block; max-width: 100%; height: auto; }
-    .app {
-      width: 100%;
-      max-width: 100%;
-      min-height: 100dvh;
-      background: var(--bg);
-      position: relative;
-      overflow-x: hidden;
-      box-shadow: 0 0 0 1px rgba(0,0,0,0.04), 0 20px 80px rgba(0,0,0,0.12);
-    }
-    .screen { display: none; padding-bottom: calc(var(--nav-h) + 24px + var(--safe-bottom)); min-height: 100dvh; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-    .screen.active { display: block; }
-    .topbar {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(248,247,244,0.94);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      padding: calc(14px + var(--safe-top)) 20px 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      border-bottom: 1px solid rgba(232,228,223,0.6);
-    }
-    .brand-mark { display: flex; align-items: center; gap: 10px; }
-    .brand-wordmark {
-      font-size: 13px; font-weight: 800; letter-spacing: 0.22em; color: var(--ink);
-      text-transform: uppercase; line-height: 1.1;
-    }
-    .brand-wordmark span { display: block; font-size: 8px; font-weight: 700; letter-spacing: 0.32em; color: var(--ink-muted); margin-top: 2px; }
-    .icon-btn {
-      min-width: 44px; min-height: 44px; width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
-      color: var(--ink); background: transparent; position: relative; flex-shrink: 0;
-    }
-    .icon-btn:hover { background: rgba(28,28,30,0.04); }
-    .dot { position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; background: var(--coral); border-radius: 50%; border: 2px solid var(--bg); }
-    .page-pad { padding: 0 20px; }
-
-    /* Greeting */
-    .greeting { padding: 18px 20px 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-    .greeting > div { min-width: 0; flex: 1; }
-    .greeting .eyebrow { font-size: 12px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.02em; margin: 0 0 4px; }
-    .greeting h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(24px, 7vw, 32px); line-height: 1.15; margin: 0; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; overflow-wrap: break-word; }
-    .avatar {
-      width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, #E8DDD0, #D6C7B5);
-      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #5C4A3A; flex-shrink: 0;
-      border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-
-    /* Elite pill */
-    .elite-pill-wrap { padding: 14px 20px 0; }
-    .elite-pill {
-      display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-      max-width: 100%; flex-wrap: wrap;
-    }
-    .elite-badge {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
-      text-transform: uppercase; color: #8A6A3A;
-    }
-    .elite-badge .gold-dot { width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, #D8B96A, #B99242); box-shadow: 0 0 0 3px rgba(197,160,89,0.15); }
-    .elite-divider { width: 1px; height: 16px; background: var(--line); }
-    .points { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
-    .points strong { color: var(--ink); font-weight: 700; }
-
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;padding:0;background:#111113;color:var(--text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+    body{min-height:100dvh;display:flex;justify-content:center;width:100%}
+    img{display:block;max-width:100%;height:auto}
+    button{font:inherit;color:inherit;background:none;border:none;padding:0;margin:0;cursor:pointer}
+    input,select{font:inherit;color:inherit;background:none;border:none;outline:none;min-width:0}
+    a{color:inherit;text-decoration:none}
+    .app{width:100%;max-width:100%;min-height:100dvh;background:var(--bg);position:relative;overflow-x:hidden}
+    .screen{display:none;min-height:100dvh;padding-bottom:calc(var(--nav-h) + 20px + var(--safe-bottom));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+    .screen.active{display:block}
+    .top-safe{padding-top:calc(14px + var(--safe-top))}
+    .px{padding-left:20px;padding-right:20px}
+    .sticky-top{position:sticky;top:0;z-index:30;background:rgba(28,28,30,0.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    /* Brand */
+    .brand{display:inline-flex;flex-direction:column;align-items:flex-start;gap:6px}
+    .brand-wordmark{font-size:16px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#fff;line-height:1}
+    .brand-underline{width:52px;height:3px;background:var(--coral);border-radius:999px}
+    .brand.center{align-items:center}
+    .brand.center .brand-wordmark{font-size:28px;letter-spacing:0.2em}
+    .brand.center .brand-underline{width:78px;height:4px;margin-top:2px}
     /* Search pill */
-    .search-wrap { padding: 20px 20px 0; }
-    .search-pill {
-      width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-      padding: 14px 16px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow); text-align: left;
-      min-width: 0;
-    }
-    .search-text { min-width: 0; flex: 1; }
-    .search-icon {
-      width: 44px; height: 44px; border-radius: 14px; background: var(--coral-soft); color: var(--coral);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .search-text .label { display: block; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
-    .search-text .sub { display: block; font-size: 12px; color: var(--ink-muted); font-weight: 500; }
-    .search-filter {
-      margin-left: auto; min-width: 44px; min-height: 44px; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line);
-      display: flex; align-items: center; justify-content: center; color: var(--ink-muted); flex-shrink: 0;
-    }
-
-    /* Section */
-    .section { padding: 28px 0 0; }
-    .section-head { padding: 0 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
-    .section-head > div { min-width: 0; flex: 1; }
-    .section-head h2 { margin: 0; font-size: clamp(18px, 5vw, 20px); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); overflow-wrap: break-word; }
-    .section-head h2.serif { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(20px, 5.6vw, 24px); font-weight: 600; }
-    .section-head p { margin: 5px 0 0; font-size: 13px; color: var(--ink-muted); }
-    .link-btn { font-size: 13px; font-weight: 700; color: var(--coral); white-space: nowrap; padding: 4px 0; }
-
-    /* Active stay card */
-    .stay-card {
-      margin: 0 20px; background: linear-gradient(160deg, #2A2A2D 0%, #1C1C1E 55%, #252528 100%);
-      color: #fff; border-radius: 22px; padding: 20px; box-shadow: 0 10px 30px rgba(28,28,30,0.18); position: relative; overflow: hidden;
-    }
-    .stay-card::after {
-      content: ''; position: absolute; top: -40px; right: -20px; width: 160px; height: 160px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(197,160,89,0.25) 0%, rgba(197,160,89,0) 70%); pointer-events: none;
-    }
-    .stay-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-    .stay-top > div { min-width: 0; flex: 1; }
-    .stay-label { display: inline-flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #D8C9A8; margin-bottom: 10px; flex-wrap: wrap; }
-    .stay-label .live { width: 6px; height: 6px; background: #7DD9A8; border-radius: 50%; box-shadow: 0 0 0 4px rgba(125,217,168,0.12); }
-    .stay-hotel { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(20px, 5.5vw, 22px); font-weight: 600; margin: 0 0 6px; line-height: 1.2; overflow-wrap: break-word; }
-    .stay-meta { font-size: 12px; color: #B8B8BC; margin: 0; line-height: 1.5; overflow-wrap: break-word; }
-    .stay-thumb { width: 72px; height: 72px; border-radius: 16px; object-fit: cover; border: 1px solid rgba(255,255,255,0.1); flex-shrink: 0; }
-    .stay-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .stay-action {
-      display: flex; align-items: center; gap: 10px; padding: 12px 12px; border-radius: 14px;
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.08); color: #F2F2F2;
-      font-size: 12px; font-weight: 600; text-align: left; min-width: 0; min-height: 48px;
-    }
-    .stay-action span { min-width: 0; overflow-wrap: break-word; }
-    .stay-action.primary { background: rgba(198,168,124,0.16); border-color: rgba(198,168,124,0.32); color: #E8D6BE; }
-    .stay-action svg { flex-shrink: 0; }
-    .stay-action span small { display: block; font-size: 10px; color: #A8A8AC; font-weight: 500; margin-top: 2px; }
-    .stay-action.primary span small { color: #D8C9A8; }
-
-    /* Brand carousel */
-    .h-scroll {
-      display: flex; gap: 14px; overflow-x: auto; padding: 4px 20px 6px; scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none;
-    }
-    .h-scroll::-webkit-scrollbar { display: none; }
-    .brand-card {
-      min-width: min(132px, 38vw); width: clamp(120px, 34vw, 140px); min-height: 150px; border-radius: 20px; padding: 18px 16px; scroll-snap-align: start;
-      display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
-      border: 1px solid var(--line); background: var(--surface); flex: 0 0 auto;
-    }
-    .brand-card.dark { background: #1C1C1E; border-color: #1C1C1E; color: #fff; }
-    .brand-card.taupe { background: #EAE6E0; border-color: #EAE6E0; }
-    .brand-card.cream { background: #F3EFE9; }
-    .brand-logo {
-      font-size: 11px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1.5; color: var(--ink);
-    }
-    .brand-card.dark .brand-logo { color: #F2EFEB; }
-    .brand-logo.serif { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 600; letter-spacing: 0.04em; text-transform: none; line-height: 1.2; }
-    .brand-count { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
-    .brand-card.dark .brand-count { color: #A8A8AC; }
-    .brand-mark-decor {
-      position: absolute; right: -10px; bottom: -10px; font-family: 'Playfair Display', Georgia, serif;
-      font-size: 72px; line-height: 1; color: rgba(28,28,30,0.04); font-weight: 600; pointer-events: none;
-    }
-    .brand-card.dark .brand-mark-decor { color: rgba(255,255,255,0.05); }
-
-    /* Offer cards */
-    .offer-card {
-      min-width: min(280px, calc(100vw - 72px)); width: min(300px, calc(100vw - 56px)); background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
-      scroll-snap-align: start; box-shadow: 0 2px 10px rgba(28,28,30,0.04); flex: 0 0 auto;
-    }
-    .offer-img-wrap { position: relative; aspect-ratio: 4 / 3; min-height: 170px; background: #DDD; overflow: hidden; }
-    .offer-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .offer-tag {
-      position: absolute; top: 14px; left: 14px; padding: 7px 10px; border-radius: 10px;
-      background: rgba(255,255,255,0.94); font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    }
-    .offer-save {
-      position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 12px;
-      background: rgba(255,255,255,0.94); display: flex; align-items: center; justify-content: center; color: var(--ink);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    }
-    .offer-body { padding: 16px; }
-    .offer-brand { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px; }
-    .offer-title { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; line-height: 1.2; margin: 0 0 6px; font-weight: 600; color: var(--ink); }
-    .offer-loc { font-size: 12px; color: var(--ink-muted); margin: 0 0 14px; display: flex; align-items: center; gap: 6px; }
-    .offer-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .offer-rate .from { font-size: 10px; color: var(--ink-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 3px; }
-    .offer-rate .price { font-size: 18px; font-weight: 800; color: var(--ink); }
-    .offer-rate .price span { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
-    .offer-rate .pts { display: block; font-size: 12px; color: #8A6A3A; font-weight: 700; margin-top: 4px; }
-    .rating { display: inline-flex; align-items: center; gap: 5px; padding: 7px 10px; background: var(--bg); border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--ink); }
-
+    .search-pill{width:100%;min-height:52px;background:var(--bg-elev);border:1px solid #3C3C40;border-radius:999px;padding:12px 18px;display:flex;align-items:center;gap:12px;color:var(--muted);text-align:left;box-shadow:0 2px 10px rgba(0,0,0,0.12)}
+    .search-pill span{font-size:15px;font-weight:500;color:#D2D2D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .search-pill .ico{flex-shrink:0;color:#D2D2D6}
     /* Bottom nav */
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 100%; min-height: calc(var(--nav-h) + var(--safe-bottom));
-      background: rgba(255,255,255,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid #E8E4DF; display: flex; align-items: flex-start; justify-content: space-around;
-      padding: 10px 16px calc(10px + var(--safe-bottom)); z-index: 40;
+    .bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:100%;min-height:calc(var(--nav-h) + var(--safe-bottom));background:rgba(42,42,45,0.98);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #3A3A3D;display:flex;align-items:flex-start;justify-content:space-around;padding:0 8px calc(8px + var(--safe-bottom));z-index:50}
+    .nav-item{position:relative;flex:1;min-width:56px;max-width:96px;min-height:56px;padding:12px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#8E8E93;font-size:11px;font-weight:600}
+    .nav-item .nav-indicator{position:absolute;top:0;left:18%;right:18%;height:3px;border-radius:0 0 3px 3px;background:transparent}
+    .nav-item.active{color:#FFFFFF}
+    .nav-item.active .nav-indicator{background:var(--coral)}
+    .nav-item svg{width:22px;height:22px;display:block}
+    /* Buttons */
+    .btn-primary{width:100%;min-height:52px;padding:14px 22px;border-radius:999px;background:#FFFFFF;color:#1C1C1E;font-size:16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+    .btn-primary:active{transform:translateY(1px)}
+    .btn-text{min-height:44px;padding:10px 8px;color:#FFFFFF;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+    .btn-text .arrow{font-size:18px;line-height:1}
+    /* Onboarding */
+    .onboard{padding:18px 24px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100dvh - var(--nav-h) - 90px - var(--safe-top) - var(--safe-bottom))}
+    .onboard .illus{width:min(100%, 320px);aspect-ratio:1/0.9;display:flex;align-items:center;justify-content:center;margin:10px auto 8px}
+    .onboard .illus svg{width:100%;height:100%}
+    .onboard h1{margin:10px 0 10px;font-size:clamp(28px,7.5vw,36px);line-height:1.15;font-weight:800;letter-spacing:-0.01em;color:#fff}
+    .onboard p{margin:0 0 26px;font-size:16px;line-height:1.6;color:#D5D5D8;max-width:320px}
+    .onboard .actions{width:100%;max-width:340px;margin-top:auto;padding-top:10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+    .onboard .secondary-link{margin-top:14px;color:#D5D5D8;font-size:14px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+    .onboard .secondary-link span{text-decoration:underline;text-underline-offset:3px}
+    /* Hero (logged in) */
+    .hero{position:relative;min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(18px + var(--safe-top)) 20px 28px;overflow:hidden;background:#333}
+    .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(0.75) brightness(0.72)}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.25) 0%,rgba(0,0,0,0.15) 30%,rgba(0,0,0,0.55) 72%,rgba(28,28,30,0.96) 100%)}
+    .hero-content{position:relative;z-index:2}
+    .hero-top{position:absolute;top:calc(16px + var(--safe-top));left:20px;right:20px;z-index:3;display:flex;flex-direction:column;gap:18px}
+    .hero .eyebrow{font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#F0F0F0;margin-bottom:10px}
+    .hero h2{margin:0 0 18px;font-size:clamp(30px,8.2vw,42px);line-height:1.08;font-weight:800;letter-spacing:-0.02em;max-width:340px}
+    .hero .book-link{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:#fff;min-height:44px}
+    .member-bar{background:var(--coral);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+    .member-bar .hello{font-size:18px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .member-bar .status{font-size:16px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px}
+    /* Sections */
+    .section{padding:28px 0 0}
+    .section-head{padding:0 20px;margin-bottom:14px}
+    .section-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#ECECEE}
+    .section-title{margin:0;font-size:22px;font-weight:800;color:#fff}
+    .section-sub{margin:8px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
+    .h-scroll{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:2px 20px 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .h-scroll::-webkit-scrollbar{display:none}
+    /* Cards */
+    .rec-card{position:relative;flex:0 0 auto;width:min(78vw, 300px);min-width:min(260px, calc(100vw - 64px));aspect-ratio:0.82;min-height:320px;border-radius:18px;overflow:hidden;scroll-snap-align:start;background:#444}
+    .rec-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.78)}
+    .rec-card .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.05) 0%,rgba(0,0,0,0.15) 35%,rgba(0,0,0,0.72) 100%)}
+    .rec-card .content{position:absolute;left:18px;right:18px;bottom:20px;z-index:2}
+    .rec-card h3{margin:0;font-size:clamp(24px,6vw,32px);line-height:1.12;font-weight:800;letter-spacing:-0.01em;max-width:260px;overflow-wrap:break-word}
+    .badge-lock{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(42,42,45,0.72);border:1px solid rgba(255,255,255,0.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12px;font-weight:700;color:#fff;margin-bottom:12px}
+    .dest-card{position:relative;flex:0 0 auto;width:min(72vw, 270px);min-width:min(240px, calc(100vw - 72px));aspect-ratio:0.8;min-height:300px;border-radius:18px;overflow:hidden;scroll-snap-align:start;background:#444}
+    .dest-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.82)}
+    .dest-card .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.0) 30%,rgba(0,0,0,0.72) 100%)}
+    .dest-card .content{position:absolute;left:18px;right:18px;bottom:18px;z-index:2}
+    .dest-card h3{margin:0 0 6px;font-size:34px;line-height:1.05;font-weight:800}
+    .dest-card p{margin:0;font-size:15px;color:#EFEFEF;font-weight:500}
+    .wide-card{position:relative;flex:0 0 auto;width:min(84vw, 340px);min-width:min(280px, calc(100vw - 56px));aspect-ratio:1.35;min-height:220px;border-radius:18px;overflow:hidden;scroll-snap-align:start;background:#444}
+    .wide-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.72)}
+    .wide-card .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.1) 0%,rgba(0,0,0,0.65) 100%)}
+    .wide-card .content{position:absolute;left:18px;right:18px;bottom:18px;z-index:2}
+    .wide-card h3{margin:0 0 8px;font-size:clamp(24px,6.2vw,34px);line-height:1.1;font-weight:800}
+    .wide-card p{margin:0;font-size:15px;line-height:1.45;color:#F1F1F1;max-width:280px}
+    /* Brand list */
+    .brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid #343437;min-height:64px}
+    .brand-row .name{font-size:20px;font-weight:500;color:#F3F3F3;letter-spacing:0.01em}
+    .brand-row .mark{font-size:20px;color:#EAEAEA;opacity:0.95}
+    .brand-row .mark.serif{font-family:Georgia,'Times New Roman',serif}
+    .brand-cat{padding:18px 20px 8px;font-size:12px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#BEBEC2}
+    /* Search results / listings */
+    .search-bar-wrap{padding:10px 20px 0}
+    .filter-row{display:flex;gap:10px;overflow-x:auto;padding:14px 20px 4px;scrollbar-width:none}
+    .filter-row::-webkit-scrollbar{display:none}
+    .chip{flex:0 0 auto;min-height:44px;padding:10px 16px;border-radius:999px;background:#2A2A2D;border:1px solid #3E3E42;color:#E8E8EA;font-size:13px;font-weight:700;white-space:nowrap}
+    .chip.active{background:#F2F2F2;color:#1C1C1E;border-color:#F2F2F2}
+    .listing{margin:14px 20px;background:var(--bg-elev);border:1px solid #3A3A3E;border-radius:18px;overflow:hidden}
+    .listing-img{position:relative;aspect-ratio:16/10;min-height:180px;background:#444}
+    .listing-img img{width:100%;height:100%;object-fit:cover;filter:brightness(0.88)}
+    .save-btn{position:absolute;top:12px;right:12px;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:999px;background:rgba(28,28,30,0.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;color:#fff;border:1px solid rgba(255,255,255,0.14)}
+    .save-btn.saved{color:var(--coral);background:rgba(28,28,30,0.72)}
+    .listing-body{padding:16px}
+    .listing-brand{font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#D4D4D8;margin-bottom:6px}
+    .listing-name{margin:0;font-size:clamp(20px,5.2vw,24px);line-height:1.2;font-weight:800;overflow-wrap:break-word}
+    .listing-loc{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+    .listing-foot{margin-top:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .price{font-size:22px;font-weight:800;color:#fff}
+    .price span{font-size:13px;font-weight:600;color:var(--muted)}
+    .rating{font-size:13px;font-weight:700;color:#F0F0F0;display:flex;align-items:center;gap:6px}
+    /* Wishlists */
+    .wish-empty{padding:34px 20px;text-align:center;color:var(--muted)}
+    .wish-empty h3{color:#fff;font-size:20px;margin:0 0 8px}
+    .wish-empty p{margin:0;line-height:1.6}
+    /* Chats */
+    .chat-wrap{padding:10px 20px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100dvh - 180px - var(--safe-bottom));text-align:center}
+    .chat-wrap h2{margin:18px 0 14px;font-size:clamp(28px,7vw,38px);font-weight:800}
+    .chat-wrap p{margin:0;color:#D7D7DA;font-size:16px;line-height:1.7;max-width:340px}
+    .back-row{padding:10px 20px;display:flex;align-items:center;gap:10px}
+    .back-btn{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff}
+    .page-h{margin:0;font-size:28px;font-weight:800}
+    /* Modal / sheet */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:flex-end;justify-content:center;z-index:80}
+    .modal-backdrop.open{display:flex}
+    .modal-sheet{width:100%;max-width:100%;max-height:min(94dvh,960px);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:#1C1C1E;border-radius:24px 24px 0 0;padding:10px 20px calc(24px + var(--safe-bottom));border-top:1px solid #3A3A3D;overscroll-behavior:contain}
+    .sheet-handle{width:42px;height:5px;border-radius:999px;background:#5A5A5E;margin:6px auto 14px}
+    .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .modal-head h2{margin:0;font-size:clamp(28px,7vw,36px);line-height:1.15;font-weight:800}
+    .modal-head p{margin:10px 0 0;color:#D2D2D6;font-size:15px;line-height:1.6}
+    .close-x{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;line-height:1;flex-shrink:0}
+    .field{margin-bottom:18px}
+    .field label,.field .label{display:block;font-size:13px;color:#D7D7DA;margin-bottom:8px;font-weight:600}
+    .input-wrap{position:relative;display:flex;align-items:center;gap:10px;border-bottom:1px solid #6A6A6E;padding:10px 0;min-height:52px}
+    .input-wrap:focus-within{border-bottom-color:#FFFFFF}
+    .input-wrap input,.input-wrap select{flex:1;width:100%;font-size:17px;color:#fff;padding:6px 0;background:transparent}
+    .input-wrap input::placeholder{color:#7E7E83}
+    .input-wrap select option{color:#111;background:#fff}
+    .input-affix{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;color:#DADADD;font-size:14px;font-weight:700}
+    .row-between{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:8px 0}
+    .row-between .lbl{font-size:16px;font-weight:600;color:#F2F2F2}
+    .toggle{width:52px;height:30px;border-radius:999px;background:#6A6A6E;position:relative;flex-shrink:0;transition:all .2s ease}
+    .toggle::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:all .2s ease}
+    .toggle.on{background:var(--coral)}
+    .toggle.on::after{transform:translateX(22px)}
+    .check-row{display:flex;align-items:flex-start;gap:14px;padding:10px 0}
+    .checkbox{width:24px;height:24px;min-width:24px;border-radius:4px;border:2px solid #CFCFD2;background:transparent;display:flex;align-items:center;justify-content:center;margin-top:2px}
+    .checkbox.checked{background:var(--coral);border-color:var(--coral)}
+    .check-row p{margin:0;color:#D7D7DA;font-size:14px;line-height:1.6}
+    .help-list{margin-top:26px;border-top:1px solid #3D3D41}
+    .help-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid #3D3D41;min-height:56px}
+    .help-row .t{font-size:17px;font-weight:500;color:#F2F2F2}
+    .help-row .s{font-size:14px;color:#CFCFD2;margin-top:6px;line-height:1.5}
+    .help-row .chev{color:#DADADD;font-size:22px;line-height:1;padding-left:10px}
+    .form-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .phone-grid{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px}
+    .error{color:#FF9A86;font-size:13px;line-height:1.5;margin-top:10px;display:none}
+    .error.show{display:block}
+    /* utility */
+    .mt-8{margin-top:8px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}.mb-0{margin-bottom:0}
+    .spacer{height:20px}
+    .hidden{display:none !important}
+    .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(16px);bottom:calc(var(--nav-h) + 18px + var(--safe-bottom));background:#F2F2F2;color:#1C1C1E;padding:12px 18px;border-radius:14px;font-size:13px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,0.35);z-index:120;opacity:0;pointer-events:none;transition:all .2s ease;max-width:calc(100vw - 40px);text-align:center}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    /* Responsive */
+    @media (max-width:380px){
+      .px{padding-left:16px;padding-right:16px}
+      .search-bar-wrap,.section-head,.back-row,.chat-wrap{padding-left:16px;padding-right:16px}
+      .h-scroll{padding-left:16px;padding-right:16px}
+      .listing{margin-left:16px;margin-right:16px}
+      .member-bar{padding:14px 16px;flex-wrap:wrap}
+      .hero{padding-left:16px;padding-right:16px;min-height:400px}
+      .hero-top{left:16px;right:16px}
+      .form-grid-2{grid-template-columns:1fr;gap:0}
+      .phone-grid{grid-template-columns:88px minmax(0,1fr);gap:10px}
+      .rec-card{width:min(82vw,290px)}
     }
-    .nav-item {
-      min-width: 72px; flex: 1; max-width: 120px; min-height: 48px; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 4px;
-      color: #8E8E93; font-size: 11px; font-weight: 600;
+    @media (max-width:340px){
+      .phone-grid{grid-template-columns:1fr}
+      .member-bar .status{width:100%;justify-content:space-between}
     }
-    .nav-item .nav-icon-wrap {
-      width: 52px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
-      transition: all 0.2s ease;
-    }
-    .nav-item.active { color: var(--ink); }
-    .nav-item.active .nav-icon-wrap { background: #F6F0E8; color: var(--coral); }
-    .nav-item.active .label { font-weight: 700; }
-
-    /* Search sheet */
-    .sheet-backdrop {
-      position: fixed; inset: 0; background: rgba(28,28,30,0.32); z-index: 50; display: none;
-      align-items: flex-end; justify-content: center;
-    }
-    .sheet-backdrop.open { display: flex; }
-    .sheet {
-      width: 100%; max-width: 100%; background: #FBFAF8; border-radius: 28px 28px 0 0;
-      padding: 10px 20px calc(24px + var(--safe-bottom)); max-height: min(92dvh, 920px); overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain; scroll-padding-bottom: 120px;
-      animation: sheetUp 0.28s ease-out;
-    }
-    @keyframes sheetUp { from { transform: translateY(40px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
-    .sheet-handle { width: 42px; height: 5px; border-radius: 999px; background: #D8D4CF; margin: 6px auto 18px; }
-    .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-    .sheet-head h3 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
-    .close-btn { min-width: 44px; min-height: 44px; width: 44px; height: 44px; border-radius: 12px; background: #F0EEEA; display: flex; align-items: center; justify-content: center; color: var(--ink); flex-shrink: 0; }
-    .field-group { margin-bottom: 14px; }
-    .field-label { display: block; font-size: 11px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
-    .field {
-      width: 100%; padding: 15px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      font-size: 15px; font-weight: 500; color: var(--ink); display: flex; align-items: center; gap: 12px;
-    }
-    .field input { flex: 1; min-width: 0; font-size: 15px; font-weight: 500; }
-    .field input::placeholder { color: #A3A3A7; }
-    .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .stepper {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-    }
-    .stepper .val { font-size: 15px; font-weight: 700; min-width: 24px; text-align: center; }
-    .stepper-btn {
-      min-width: 44px; min-height: 44px; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: #FBFAF8;
-      display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--ink); font-weight: 500; flex-shrink: 0;
-    }
-    .toggle-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin: 18px 0;
-    }
-    .toggle-row .t-title { font-size: 14px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 3px; }
-    .toggle-row .t-sub { font-size: 12px; color: var(--ink-muted); }
-    .toggle {
-      width: 48px; height: 28px; background: #D8D4CF; border-radius: 999px; position: relative; transition: all 0.2s ease; flex-shrink: 0;
-    }
-    .toggle::after {
-      content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: all 0.2s ease;
-    }
-    .toggle.on { background: var(--coral); }
-    .toggle.on::after { transform: translateX(20px); }
-    .primary-btn {
-      width: 100%; min-height: 52px; padding: 16px 20px; background: var(--coral); color: #fff; border-radius: 16px;
-      font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      box-shadow: 0 8px 20px rgba(198,168,124,0.25);
-    }
-    .primary-btn:active { transform: translateY(1px); }
-    .secondary-btn {
-      width: 100%; min-height: 48px; padding: 14px 20px; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 16px;
-      font-size: 14px; font-weight: 700;
-    }
-
-    /* Search results */
-    .results-top { padding: 10px 20px 0; }
-    .search-summary {
-      display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface);
-      border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-    }
-    .search-summary .back { min-width: 44px; min-height: 44px; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--ink); margin-left: -4px; flex-shrink: 0; }
-    .search-summary .where { font-size: 14px; font-weight: 700; color: var(--ink); display: block; }
-    .search-summary .when { font-size: 12px; color: var(--ink-muted); margin-top: 2px; display: block; }
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 14px 20px 4px; scrollbar-width: none; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      padding: 10px 14px; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
-      font-size: 12px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
-    }
-    .chip.active { background: #1C1C1E; color: #fff; border-color: #1C1C1E; }
-    .chip .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
-    .results-meta { padding: 14px 20px 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .results-meta p { margin: 0; font-size: 13px; color: var(--ink-muted); font-weight: 500; }
-    .results-meta p strong { color: var(--ink); }
-    .map-toggle {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px; min-height: 44px; border-radius: 12px; background: var(--surface);
-      border: 1px solid var(--line); font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap;
-    }
-
-    .hotel-card {
-      margin: 12px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
-      box-shadow: 0 2px 10px rgba(28,28,30,0.04);
-    }
-    .hotel-img { position: relative; aspect-ratio: 16 / 10; min-height: 190px; background: #DCD8D2; overflow: hidden; }
-    .hotel-img img { width: 100%; height: 100%; object-fit: cover; }
-    .img-count {
-      position: absolute; bottom: 14px; right: 14px; padding: 6px 10px; border-radius: 10px;
-      background: rgba(28,28,30,0.62); color: #fff; font-size: 11px; font-weight: 700; backdrop-filter: blur(8px);
-    }
-    .hotel-body { padding: 16px; }
-    .hotel-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
-    .hotel-top > div { min-width: 0; flex: 1; }
-    .hotel-brand { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #8A6A3A; margin-bottom: 6px; display: block; }
-    .hotel-name { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(20px, 5.4vw, 22px); line-height: 1.2; font-weight: 600; color: var(--ink); overflow-wrap: break-word; }
-    .hotel-loc { margin: 6px 0 0; font-size: 12px; color: var(--ink-muted); }
-    .score { padding: 8px 10px; background: #F7F4EF; border-radius: 10px; text-align: center; min-width: 52px; }
-    .score strong { display: block; font-size: 14px; color: var(--ink); }
-    .score span { font-size: 9px; color: var(--ink-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-    .hotel-amenities { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
-    .amenity { font-size: 11px; color: var(--ink-muted); font-weight: 600; padding: 6px 0; }
-    .amenity:not(:last-child)::after { content: '·'; margin-left: 8px; color: #C9C5C0; }
-    .hotel-divider { height: 1px; background: var(--line-light); margin: 14px 0; }
-    .hotel-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .rate-cash { font-size: 20px; font-weight: 800; color: var(--ink); }
-    .rate-cash span { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
-    .rate-sub { font-size: 11px; color: var(--ink-muted); margin-top: 4px; }
-    .rate-points { text-align: right; }
-    .rate-points .pts-val { font-size: 15px; font-weight: 800; color: #8A6A3A; }
-    .rate-points .pts-val span { font-size: 11px; font-weight: 700; }
-    .free-night {
-      display: inline-block; margin-top: 6px; padding: 5px 8px; border-radius: 8px;
-      background: var(--gold-soft); color: #8A6A3A; font-size: 10px; font-weight: 800; letter-spacing: 0.02em;
-    }
-    .select-row { margin-top: 14px; }
-    .select-btn {
-      width: 100%; min-height: 48px; padding: 13px 16px; border-radius: 14px; background: #1C1C1E; color: #fff;
-      font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
-    .select-btn.coral { background: var(--coral); box-shadow: 0 6px 16px rgba(198,168,124,0.22); }
-
-    /* Trips */
-    .page-title { padding: 18px 20px 0; }
-    .page-title h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 7.5vw, 32px); font-weight: 600; color: var(--ink); overflow-wrap: break-word; }
-    .page-title p { margin: 6px 0 0; font-size: 14px; color: var(--ink-muted); }
-    .seg-tabs {
-      margin: 18px 20px 0; padding: 4px; background: #EFEBE6; border-radius: 14px; display: flex; gap: 4px;
-    }
-    .seg-tab {
-      flex: 1; min-width: 0; min-height: 44px; padding: 11px 8px; border-radius: 11px; font-size: 13px; font-weight: 700; color: var(--ink-muted); text-align: center;
-    }
-    .seg-tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-    .trip-card {
-      margin: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .trip-hero { aspect-ratio: 16 / 9; min-height: 180px; position: relative; background: #CCC; overflow: hidden; }
-    .trip-hero img { width: 100%; height: 100%; object-fit: cover; }
-    .trip-status {
-      position: absolute; top: 14px; left: 14px; padding: 8px 12px; border-radius: 10px;
-      background: rgba(255,255,255,0.95); font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green);
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-    .trip-status .s-dot { width: 6px; height: 6px; border-radius: 50%; background: #3DAE7A; }
-    .trip-body { padding: 20px; }
-    .trip-brand { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #8A6A3A; margin-bottom: 6px; display: block; }
-    .trip-name { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 24px; line-height: 1.2; font-weight: 600; }
-    .trip-conf { margin: 8px 0 0; font-size: 12px; color: var(--ink-muted); font-weight: 500; }
-    .trip-conf strong { color: var(--ink); font-weight: 700; letter-spacing: 0.02em; }
-    .trip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0; padding: 16px 0; border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); }
-    .trip-detail .k { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); display: block; margin-bottom: 5px; }
-    .trip-detail .v { font-size: 14px; font-weight: 700; color: var(--ink); display: block; }
-    .trip-detail .v-sub { font-size: 12px; color: var(--ink-muted); margin-top: 3px; display: block; }
-    .trip-location { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 18px; }
-    .trip-location .addr { font-size: 13px; color: var(--ink-muted); line-height: 1.6; margin: 0; }
-    .trip-location .map-link { color: var(--coral); font-weight: 700; font-size: 12px; margin-top: 6px; display: inline-block; }
-    .key-ready {
-      display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--green-soft); border-radius: 14px;
-      margin-bottom: 18px;
-    }
-    .key-ready span { font-size: 13px; font-weight: 700; color: #23634A; }
-    .key-ready small { font-size: 11px; color: #4E8A72; font-weight: 500; display: block; margin-top: 2px; }
-    .trip-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .btn-outline {
-      padding: 13px 14px; min-height: 48px; border-radius: 14px; border: 1px solid var(--line); background: #fff;
-      font-size: 13px; font-weight: 700; color: var(--ink); text-align: center;
-    }
-    .btn-dark {
-      padding: 13px 14px; min-height: 48px; border-radius: 14px; background: #1C1C1E;
-      font-size: 13px; font-weight: 700; color: #fff; text-align: center;
-    }
-    .empty-state { padding: 50px 20px; text-align: center; color: var(--ink-muted); font-size: 14px; display: none; }
-    .empty-state.show { display: block; }
-
-    /* Account */
-    .account-hero { padding: 20px 20px 0; }
-    .member-card {
-      background: linear-gradient(160deg, #2C2C2E 0%, #1C1C1E 60%, #3A3532 100%);
-      color: #fff; border-radius: 24px; padding: 22px; box-shadow: 0 12px 30px rgba(28,28,30,0.16); position: relative; overflow: hidden;
-    }
-    .member-card::before {
-      content: ''; position: absolute; right: -30px; top: -30px; width: 180px; height: 180px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(197,160,89,0.28) 0%, rgba(197,160,89,0) 70%);
-    }
-    .member-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; position: relative; flex-wrap: wrap; }
-    .member-card-top > div { min-width: 0; }
-    .member-tier { font-size: 10px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #E2C98A; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .member-name { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(24px, 6.5vw, 28px); font-weight: 600; margin: 0 0 4px; overflow-wrap: break-word; }
-    .member-id { font-size: 12px; color: #B8B8BC; margin: 0; }
-    .member-points { text-align: right; }
-    .member-points .bal { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B8B8BC; display: block; margin-bottom: 6px; }
-    .member-points .num { font-size: 24px; font-weight: 800; color: #F2EFEB; display: block; }
-    .member-points .lbl { font-size: 11px; color: #D8C9A8; margin-top: 2px; display: block; }
-
-    .progress-card {
-      margin: 16px 20px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 20px;
-      box-shadow: 0 2px 10px rgba(28,28,30,0.04);
-    }
-    .progress-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
-    .progress-head > div { min-width: 0; flex: 1; }
-    .progress-head h3 { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink); }
-    .progress-head p { margin: 5px 0 0; font-size: 12px; color: var(--ink-muted); line-height: 1.5; }
-    .ring-wrap { width: 76px; height: 76px; position: relative; flex-shrink: 0; }
-    .ring-wrap svg { transform: rotate(-90deg); }
-    .ring-center {
-      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 800; color: var(--ink);
-    }
-    .progress-bar-track { height: 8px; background: #ECEAE6; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
-    .progress-bar-fill { height: 100%; width: 84%; background: linear-gradient(90deg, #D2A95E, #C5A059); border-radius: 999px; }
-    .progress-stats { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; }
-    .progress-stats .left { font-weight: 700; color: var(--ink); }
-    .progress-stats .left span { color: #8A6A3A; }
-    .progress-stats .right { color: var(--ink-muted); font-weight: 500; }
-    .milestones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
-    .milestone { padding: 12px 10px; background: #FAF8F5; border: 1px solid var(--line-light); border-radius: 14px; text-align: center; }
-    .milestone .m-val { font-size: 16px; font-weight: 800; color: var(--ink); display: block; }
-    .milestone .m-lbl { font-size: 10px; color: var(--ink-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 4px; display: block; }
-    .milestone.current { background: var(--gold-soft); border-color: #EFE3C9; }
-    .milestone.current .m-val { color: #8A6A3A; }
-
-    .list-card { margin: 16px 20px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 2px 10px rgba(28,28,30,0.03); }
-    .list-row {
-      padding: 16px 16px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--line-light);
-      width: 100%; text-align: left; min-height: 56px;
-    }
-    .list-row:last-child { border-bottom: none; }
-    .list-icon {
-      width: 42px; height: 42px; border-radius: 14px; background: #F7F5F2; color: var(--ink);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .list-icon.gold { background: var(--gold-soft); color: #A07C3A; }
-    .list-icon.coral { background: var(--coral-soft); color: var(--coral); }
-    .list-text { flex: 1; min-width: 0; }
-    .list-text .t, .list-text .s { overflow-wrap: break-word; }
-    .list-text .t { display: block; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
-    .list-text .s { display: block; font-size: 12px; color: var(--ink-muted); }
-    .list-right { font-size: 13px; font-weight: 700; color: var(--ink-muted); display: flex; align-items: center; gap: 6px; }
-    .list-right.positive { color: #2E7D5B; }
-
-    /* Small utilities */
-    .mt-8 { margin-top: 8px; }
-    .mb-8 { margin-bottom: 8px; }
-    .spacer-24 { height: 24px; }
-    .toast {
-      position: fixed; bottom: calc(var(--nav-h) + 20px + var(--safe-bottom)); left: 50%; transform: translateX(-50%) translateY(16px);
-      background: #1C1C1E; color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 13px; font-weight: 600;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.2); opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 60;
-      max-width: calc(100vw - 48px); text-align: center;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    /* Small phones */
-    @media (max-width: 380px) {
-      .page-pad, .greeting, .elite-pill-wrap, .search-wrap, .section-head, .results-top, .chips, .results-meta, .page-title { padding-left: 16px; padding-right: 16px; }
-      .stay-card, .hotel-card, .trip-card, .progress-card, .list-card { margin-left: 16px; margin-right: 16px; }
-      .account-hero { padding-left: 16px; padding-right: 16px; }
-      .search-pill { padding: 12px 12px; gap: 10px; }
-      .search-icon { width: 40px; height: 40px; }
-      .stay-actions { grid-template-columns: 1fr; }
-      .trip-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .hotel-foot { flex-direction: column; align-items: flex-start; }
-      .rate-points { text-align: left; }
-      .member-points { text-align: left; width: 100%; }
-      .offer-card { width: min(292px, calc(100vw - 48px)); min-width: min(260px, calc(100vw - 64px)); }
-      .seg-tab { font-size: 12px; padding: 10px 6px; }
-    }
-    @media (max-width: 340px) {
-      .field-row { grid-template-columns: 1fr; }
-      .trip-actions { grid-template-columns: 1fr; }
-      .trip-grid { grid-template-columns: 1fr; }
-      .milestones { grid-template-columns: 1fr; }
-      .results-meta { flex-direction: column; align-items: flex-start; }
-    }
-
-    /* Larger phones / tablets: keep app readable but fluid */
-    @media (min-width: 600px) {
-      body { padding: 16px 0; }
-      .app { max-width: 480px; border-radius: 28px; min-height: calc(100dvh - 32px); overflow: hidden; }
-      .bottom-nav { max-width: 480px; border-radius: 0 0 28px 28px; }
-      .sheet { max-width: 480px; border-radius: 28px 28px 0 0; }
-      .sheet-backdrop { align-items: flex-end; }
-    }
-    @media (min-width: 900px) {
-      .app { max-width: 520px; }
-      .bottom-nav { max-width: 520px; }
-      .sheet { max-width: 520px; }
+    @media (min-width:700px){
+      body{padding:16px 0}
+      .app{max-width:480px;min-height:calc(100dvh - 32px);border-radius:28px;box-shadow:0 20px 70px rgba(0,0,0,0.45)}
+      .bottom-nav,.modal-backdrop{max-width:480px}
+      .modal-backdrop{left:50%;transform:translateX(-50%);border-radius:28px}
+      .bottom-nav{border-radius:0 0 28px 28px}
     }
   </style>
 </head>
 <body>
   <div class="app" id="app">
-    <!-- ==================== BOOK / HOME SCREEN ==================== -->
-    <main class="screen active" id="screen-book">
-      <header class="topbar">
-        <div class="brand-mark">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 18V6l5 6 3-7 3 7 5-6v12" stroke="#1C1C1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M4 18h16" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-          <div class="brand-wordmark">MERAKI<span>Hotels &amp; Resorts</span></div>
-        </div>
-        <button class="icon-btn" aria-label="Notifications" onclick="showToast('No new notifications')">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 4a4 4 0 00-4 4v2.5l-1.5 2.5v1h11v-1L16 10.5V8a4 4 0 00-4-4z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 18a2.7 2.7 0 005 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <span class="dot"></span>
-        </button>
-      </header>
 
-      <section class="greeting">
-        <div>
-          <p class="eyebrow">Good morning</p>
-          <h1>Your sanctuary awaits, Alex.</h1>
-        </div>
-        <div class="avatar" aria-label="Profile">A</div>
-      </section>
-
-      <div class="elite-pill-wrap">
-        <div class="elite-pill">
-          <span class="elite-badge"><span class="gold-dot"></span>Privé Elite</span>
-          <span class="elite-divider"></span>
-          <span class="points"><strong>142,500</strong> pts</span>
-        </div>
+    <!-- Splash -->
+    <div id="splash" style="position:fixed;inset:0;z-index:200;background:#1C1C1E;display:flex;align-items:center;justify-content:center;transition:opacity .35s ease;">
+      <div class="brand center" aria-label="Kreitton-M">
+        <div class="brand-wordmark">KREITTON-M</div>
+        <div class="brand-underline"></div>
       </div>
-
-      <div class="search-wrap">
-        <button class="search-pill" onclick="openSearch()" aria-label="Open search">
-          <div class="search-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="M16.2 16.2L20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </div>
+    <!-- ================= HOME ================= -->
+    <main class="screen active" id="screen-home">
+      <!-- Logged-out home -->
+      <div id="home-logged-out">
+        <div class="sticky-top top-safe px" style="padding-bottom:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;">
+            <div class="brand"><div class="brand-wordmark">KREITTON-M</div><div class="brand-underline"></div></div>
+            <button class="btn-text" onclick="openSignIn()" style="padding-right:0;">Sign In <span class="arrow">→</span></button>
           </div>
-          <div class="search-text">
-            <span class="label">Find your sanctuary</span>
-            <span class="sub">Destinations, dates, guests &amp; Privé points</span>
-          </div>
-          <span class="search-filter" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 7h14M8 12h8M10 17h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          </span>
-        </button>
-      </div>
-
-      <section class="section">
-        <div class="section-head">
-          <div>
-            <h2>Your upcoming sanctuary</h2>
-            <p>Everything you need, right here.</p>
-          </div>
-        </div>
-        <div class="stay-card">
-          <div class="stay-top">
-            <div>
-              <div class="stay-label"><span class="live"></span>Check-in tomorrow</div>
-              <h3 class="stay-hotel">MERAKI Tokyo</h3>
-              <p class="stay-meta">Mar 21 – Mar 24 · 1 Suite, 2 Guests<br/>Confirmation #MK88421095</p>
-            </div>
-            <img class="stay-thumb" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=240&q=70" alt="MERAKI Tokyo" />
-          </div>
-          <div class="stay-actions">
-            <button class="stay-action primary" onclick="showToast('Mobile Key will be available at check-in')">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7.5 10V8.5a4.5 4.5 0 019 0V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="5.5" y="10" width="13" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="14.8" r="1" fill="currentColor"/></svg>
-              <span>Mobile Key<small>Unlock your room</small></span>
-            </button>
-            <button class="stay-action" onclick="showToast('Mobile check-in opens at 6:00 AM')">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 11l2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 4l6 2.5V11c0 4-2.5 6.5-6 8-3.5-1.5-6-4-6-8V6.5L12 4z" stroke="currentColor" stroke-width="1.6"/></svg>
-              <span>Check-In<small>Ready tomorrow</small></span>
-            </button>
-            <button class="stay-action" onclick="showToast('Chat with hotel (demo)')">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 18l-2 2v-4.5A6.5 6.5 0 017 5h7a5 5 0 010 10H8.5L7 18z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-              <span>Hotel Chat<small>Concierge &amp; requests</small></span>
-            </button>
-            <button class="stay-action" onclick="showToast('Room service menu (demo)')">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12h16M7 12a5 5 0 0110 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 7V5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-              <span>Room Service<small>Order to your room</small></span>
-            </button>
-          </div>
-        </div>
-      </section>
-      <section class="section">
-        <div class="section-head">
-          <div>
-            <h2 class="serif">Explore our sanctuaries</h2>
-            <p>Six destinations, one philosophy of care.</p>
-          </div>
-          <button class="link-btn" onclick="showToast('Sanctuary directory (demo)')">View all</button>
-        </div>
-        <div class="h-scroll">
-          <button class="brand-card dark" onclick="openSearch('Kampala, Uganda')">
-            <div class="brand-logo serif">Kampala</div>
-            <div class="brand-count">Uganda · Flagship</div>
-            <div class="brand-mark-decor">K</div>
-          </button>
-          <button class="brand-card cream" onclick="openSearch('Tokyo, Japan')">
-            <div class="brand-logo serif">Tokyo</div>
-            <div class="brand-count">Japan · Urban sanctuary</div>
-            <div class="brand-mark-decor">T</div>
-          </button>
-          <button class="brand-card" onclick="openSearch('Zermatt, Switzerland')">
-            <div class="brand-logo serif">Zermatt</div>
-            <div class="brand-count">Switzerland · Alpine</div>
-            <div class="brand-mark-decor">Z</div>
-          </button>
-          <button class="brand-card taupe" onclick="openSearch('Amalfi Coast, Italy')">
-            <div class="brand-logo serif">Amalfi</div>
-            <div class="brand-count">Italy · Coastal</div>
-            <div class="brand-mark-decor">A</div>
-          </button>
-          <button class="brand-card dark" onclick="openSearch('Serengeti, Tanzania')">
-            <div class="brand-logo serif">Serengeti</div>
-            <div class="brand-count">Tanzania · Safari</div>
-            <div class="brand-mark-decor">S</div>
+          <button class="search-pill" onclick="goTab('book')">
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16.2 16.2L20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Where can we take you?</span>
           </button>
         </div>
-      </section>
-
-      <section class="section" style="padding-bottom: 10px;">
-        <div class="section-head">
-          <div>
-            <h2 class="serif">Meraki Privé offers</h2>
-            <p>Curated moments, reserved for members.</p>
-          </div>
-          <button class="link-btn" onclick="switchTab('search', document.querySelector('[data-tab=&quot;search&quot;]'))">See all</button>
-        </div>
-        <div class="h-scroll">
-          <article class="offer-card" onclick="openProperty('MERAKI Amalfi, Italy')">
-            <div class="offer-img-wrap">
-              <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=75" alt="Amalfi Coast luxury resort" />
-              <span class="offer-tag">Privé Rate</span>
-              <button class="offer-save" onclick="event.stopPropagation(); toggleSave(this)" aria-label="Save property">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.4A4 4 0 0119 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.6"/></svg>
-              </button>
-            </div>
-            <div class="offer-body">
-              <div class="offer-brand">MERAKI Amalfi</div>
-              <h3 class="offer-title">The MERAKI Amalfi Maldives Vommuli</h3>
-              <p class="offer-loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 20s-6-5.2-6-9.5A6 6 0 0118 10.5C18 14.8 12 20 12 20z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10.5" r="2.2" stroke="currentColor" stroke-width="1.5"/></svg>Amalfi Coast, Italy</p>
-              <div class="offer-foot">
-                <div class="offer-rate">
-                  <span class="from">From</span>
-                  <div class="price">,850 <span>/ night</span></div>
-                  <span class="pts">or 120,000 pts / night</span>
-                </div>
-                <div class="rating"><svg width="13" height="13" viewBox="0 0 24 24" fill="#C5A059"><path d="M12 4l2.6 5.3 5.9.8-4.3 4.1 1.1 5.8-5.3-2.9-5.3 2.9 1.1-5.8L3.5 10.1l5.9-.8L12 4z"/></svg>4.9</div>
-              </div>
-            </div>
-          </article>
-
-          <article class="offer-card" onclick="openProperty('MERAKI New York')">
-            <div class="offer-img-wrap">
-              <img src="https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?auto=format&fit=crop&w=900&q=75" alt="New York luxury hotel" />
-              <span class="offer-tag">Member Exclusive</span>
-              <button class="offer-save" onclick="event.stopPropagation(); toggleSave(this)" aria-label="Save property">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.4A4 4 0 0119 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.6"/></svg>
-              </button>
-            </div>
-            <div class="offer-body">
-              <div class="offer-brand">MERAKI New York</div>
-              <h3 class="offer-title">MERAKI New York</h3>
-              <p class="offer-loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 20s-6-5.2-6-9.5A6 6 0 0118 10.5C18 14.8 12 20 12 20z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10.5" r="2.2" stroke="currentColor" stroke-width="1.5"/></svg>New York, USA</p>
-              <div class="offer-foot">
-                <div class="offer-rate">
-                  <span class="from">From</span>
-                  <div class="price"> <span>/ night</span></div>
-                  <span class="pts">or 68,000 pts / night</span>
-                </div>
-                <div class="rating"><svg width="13" height="13" viewBox="0 0 24 24" fill="#C5A059"><path d="M12 4l2.6 5.3 5.9.8-4.3 4.1 1.1 5.8-5.3-2.9-5.3 2.9 1.1-5.8L3.5 10.1l5.9-.8L12 4z"/></svg>4.7</div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <!-- ==================== SEARCH RESULTS SCREEN ==================== -->
-    <main class="screen" id="screen-search">
-      <header class="topbar">
-        <div class="brand-mark">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 18V6l5 6 3-7 3 7 5-6v12" stroke="#1C1C1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M4 18h16" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-          <div class="brand-wordmark">MERAKI<span>Hotels &amp; Resorts</span></div>
-        </div>
-        <button class="icon-btn" aria-label="Saved" onclick="showToast('Saved properties (demo)')">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.4A4 4 0 0119 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.6"/></svg>
-        </button>
-      </header>
-
-      <div class="results-top">
-        <div class="search-summary">
-          <button class="back" onclick="goHome()" aria-label="Back">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div style="flex:1; min-width:0;">
-            <span class="where" id="resultsWhere">Tokyo, Japan</span>
-            <span class="when" id="resultsWhen">Mar 21 – Mar 24 · 1 Room · 2 Guests</span>
-          </div>
-          <button class="icon-btn" style="width:36px;height:36px;" onclick="openSearch()" aria-label="Edit search">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 7h10M4 12h6M4 17h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16 14l3 3 3-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="chips">
-        <button class="chip active" onclick="selectChip(this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 7h14M8 12h8M10 17h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Sort</button>
-        <button class="chip" onclick="selectChip(this)"><span class="chip-dot"></span>Use Points</button>
-        <button class="chip" onclick="selectChip(this)">Brand</button>
-        <button class="chip" onclick="selectChip(this)">Amenities</button>
-        <button class="chip" onclick="selectChip(this)">Price</button>
-      </div>
-
-      <div class="results-meta">
-        <p><strong>6 sanctuaries</strong> worldwide</p>
-        <button class="map-toggle" onclick="showToast('Map view (demo)')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.5"/></svg>
-          Map
-        </button>
-      </div>
-
-      <article class="hotel-card">
-        <div class="hotel-img">
-          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=75" alt="MERAKI Serengeti Tokyo exterior" />
-          <button class="offer-save" onclick="toggleSave(this)" aria-label="Save property" style="position:absolute;top:14px;right:14px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.4A4 4 0 0119 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.6"/></svg>
-          </button>
-          <span class="img-count">1 / 12</span>
-        </div>
-        <div class="hotel-body">
-          <div class="hotel-top">
-            <div>
-              <span class="hotel-brand">MERAKI Serengeti</span>
-              <h3 class="hotel-name">MERAKI Tokyo</h3>
-              <p class="hotel-loc">Minato City, Tokyo · 1.2 km from center</p>
-            </div>
-            <div class="score"><strong>9.2</strong><span>Excellent</span></div>
-          </div>
-          <div class="hotel-amenities">
-            <span class="amenity">Spa</span><span class="amenity">Club Lounge</span><span class="amenity">City Views</span><span class="amenity">Pool</span>
-          </div>
-          <div class="hotel-divider"></div>
-          <div class="hotel-foot">
-            <div>
-              <div class="rate-cash">$485 <span>/ night</span></div>
-              <div class="rate-sub">Privé rate · Taxes extra</div>
-            </div>
-            <div class="rate-points">
-              <div class="pts-val">58,000 <span>pts / night</span></div>
-              <span class="free-night">5th Night Free</span>
-            </div>
-          </div>
-          <div class="select-row">
-            <button class="select-btn coral" onclick="showToast('Room selection (demo) — MERAKI Tokyo')">Select room</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="hotel-card">
-        <div class="hotel-img">
-          <img src="https://images.unsplash.com/photo-1601918774946-25832a4be0d6?auto=format&fit=crop&w=1200&q=75" alt="MERAKI Zermatt alpine suite" />
-          <button class="offer-save" onclick="toggleSave(this)" aria-label="Save property" style="position:absolute;top:14px;right:14px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.4A4 4 0 0119 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.6"/></svg>
-          </button>
-          <span class="img-count">1 / 9</span>
-        </div>
-        <div class="hotel-body">
-          <div class="hotel-top">
-            <div>
-              <span class="hotel-brand">EDITION</span>
-              <h3 class="hotel-name">MERAKI Zermatt</h3>
-              <p class="hotel-loc">Zermatt, Switzerland · Alpine village center</p>
-            </div>
-            <div class="score"><strong>9.0</strong><span>Superb</span></div>
-          </div>
-          <div class="hotel-amenities">
-            <span class="amenity">Rooftop Bar</span><span class="amenity">Spa</span><span class="amenity">Modern Design</span>
-          </div>
-          <div class="hotel-divider"></div>
-          <div class="hotel-foot">
-            <div>
-              <div class="rate-cash">$740 <span>/ night</span></div>
-              <div class="rate-sub">Privé rate · Free cancellation</div>
-            </div>
-            <div class="rate-points">
-              <div class="pts-val">78,000 <span>pts / night</span></div>
-              <span class="free-night">5th Night Free</span>
-            </div>
-          </div>
-          <div class="select-row">
-            <button class="select-btn" onclick="showToast('Suite selection (demo) — MERAKI Zermatt')">Select room</button>
-          </div>
-        </div>
-      </article>
-      <div class="spacer-24"></div>
-    </main>
-
-    <!-- ==================== TRIPS SCREEN ==================== -->
-    <main class="screen" id="screen-trips">
-      <header class="topbar">
-        <div class="brand-mark">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 18V6l5 6 3-7 3 7 5-6v12" stroke="#1C1C1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M4 18h16" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-          <div class="brand-wordmark">MERAKI<span>Hotels &amp; Resorts</span></div>
-        </div>
-        <button class="icon-btn" aria-label="Help" onclick="showToast('Trip support (demo)')">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9.2a2.7 2.7 0 115 1.4c-.7.8-1.8 1.1-1.8 2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.2" r="0.7" fill="currentColor"/></svg>
-        </button>
-      </header>
-
-      <div class="page-title">
-        <h1>Trips</h1>
-        <p>Manage your reservations and sanctuaries.</p>
-      </div>
-
-      <div class="seg-tabs" id="tripTabs">
-        <button class="seg-tab active" data-trip-tab="upcoming" onclick="switchTripTab('upcoming', this)">Upcoming</button>
-        <button class="seg-tab" data-trip-tab="past" onclick="switchTripTab('past', this)">Past</button>
-        <button class="seg-tab" data-trip-tab="cancelled" onclick="switchTripTab('cancelled', this)">Cancelled</button>
-      </div>
-
-      <div id="trip-upcoming">
-        <article class="trip-card">
-          <div class="trip-hero">
-            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=75" alt="MERAKI Tokyo" />
-            <span class="trip-status"><span class="s-dot"></span>Confirmed</span>
-          </div>
-          <div class="trip-body">
-            <span class="trip-brand">MERAKI Serengeti</span>
-            <h3 class="trip-name">MERAKI Tokyo</h3>
-            <p class="trip-conf">Confirmation <strong>#MK88421095</strong></p>
-
-            <div class="trip-grid">
-              <div class="trip-detail">
-                <span class="k">Check-in</span>
-                <span class="v">Fri, Mar 21</span>
-                <span class="v-sub">From 3:00 PM</span>
-              </div>
-              <div class="trip-detail">
-                <span class="k">Check-out</span>
-                <span class="v">Mon, Mar 24</span>
-                <span class="v-sub">Until 12:00 PM</span>
-              </div>
-              <div class="trip-detail">
-                <span class="k">Room</span>
-                <span class="v">Deluxe Suite</span>
-                <span class="v-sub">1 Suite, 2 Guests</span>
-              </div>
-              <div class="trip-detail">
-                <span class="k">Rate</span>
-                <span class="v">Privé Rate</span>
-                <span class="v-sub">$485 / night</span>
-              </div>
-            </div>
-
-            <div class="trip-location">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:2px;color:#6E6E73;"><path d="M12 20s-6-5.2-6-9.5A6 6 0 0118 10.5C18 14.8 12 20 12 20z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10.5" r="2.3" stroke="currentColor" stroke-width="1.6"/></svg>
-              <div>
-                <p class="addr">9-7-1 Akasaka, Minato-ku,<br/>Tokyo 107-6245, Japan</p>
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=MERAKI+Tokyo" target="_blank" rel="noopener">Open in Google Maps</a>
-              </div>
-            </div>
-
-            <div class="key-ready">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="color:#2E7D5B;flex-shrink:0;"><path d="M7.5 10V8.5a4.5 4.5 0 019 0V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="5.5" y="10" width="13" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="14.8" r="1" fill="currentColor"/></svg>
-              <div>
-                <span>Mobile Key ready at check-in</span>
-                <small>We'll notify you when your room is ready.</small>
-              </div>
-            </div>
-
-            <div class="trip-actions">
-              <button class="btn-outline" onclick="showToast('Modify reservation (demo)')">Modify</button>
-              <button class="btn-dark" onclick="showToast('Mobile Check-In (demo)')">Mobile Check-In</button>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div id="trip-past" class="empty-state">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" style="margin:0 auto 14px;display:block;color:#B8B8BC;"><path d="M8 7V5m8 2V5M4 10h16M6 7h12a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2V9a2 2 0 012-2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <strong style="display:block;color:#1C1C1E;margin-bottom:6px;font-size:16px;">No past stays yet</strong>
-        Your completed sanctuaries will appear here.
-      </div>
-      <div id="trip-cancelled" class="empty-state">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" style="margin:0 auto 14px;display:block;color:#B8B8BC;"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <strong style="display:block;color:#1C1C1E;margin-bottom:6px;font-size:16px;">No cancelled reservations</strong>
-        Cancelled trips will be listed here.
-      </div>
-      <div class="spacer-24"></div>
-    </main>
-
-    <!-- ==================== ACCOUNT SCREEN ==================== -->
-    <main class="screen" id="screen-account">
-      <header class="topbar">
-        <div class="brand-mark">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 18V6l5 6 3-7 3 7 5-6v12" stroke="#1C1C1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M4 18h16" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-          <div class="brand-wordmark">MERAKI<span>Hotels &amp; Resorts</span></div>
-        </div>
-        <button class="icon-btn" aria-label="Settings" onclick="showToast('Settings (demo)')">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z" stroke="currentColor" stroke-width="1.6"/><path d="M19 12a7 7 0 00-.1-1l2-1.5-1.7-3-2.3.8a7 7 0 00-1.7-1l-.3-2.3h-3.4l-.3 2.3a7 7 0 00-1.7 1l-2.3-.8-1.7 3 2 1.5a7.1 7.1 0 000 2l-2 1.5 1.7 3 2.3-.8c.5.4 1.1.8 1.7 1l.3 2.3h3.4l.3-2.3c.6-.2 1.2-.6 1.7-1l2.3.8 1.7-3-2-1.5c.1-.3.1-.7.1-1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
-        </button>
-      </header>
-
-      <div class="page-title" style="padding-bottom:4px;">
-        <h1>Account</h1>
-        <p>Your Privé status, points, and benefits.</p>
-      </div>
-
-      <div class="account-hero">
-        <div class="member-card">
-          <div class="member-card-top">
-            <div>
-              <div class="member-tier"><span class="gold-dot" style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#E5C96E,#C5A059);display:inline-block;box-shadow:0 0 0 3px rgba(197,160,89,0.15);"></span>Privé Elite</div>
-              <h2 class="member-name">Alex Morgan</h2>
-              <p class="member-id">Privé Member #MK 4928 1037</p>
-            </div>
-            <div class="member-points">
-              <span class="bal">Privé Points</span>
-              <span class="num">142,500</span>
-              <span class="lbl">≈ 2 free nights</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="progress-card">
-        <div class="progress-head">
-          <div>
-            <h3>Privé night progress</h3>
-            <p>You're on track to reach <strong style="color:#8A6A3A;">Obsidian Elite</strong> this year.</p>
-          </div>
-          <div class="ring-wrap" aria-label="42 of 50 nights">
-            <svg width="76" height="76" viewBox="0 0 76 76">
-              <circle cx="38" cy="38" r="32" fill="none" stroke="#ECEAE6" stroke-width="7" />
-              <circle cx="38" cy="38" r="32" fill="none" stroke="#C5A059" stroke-width="7" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="32" />
+        <div class="onboard">
+          <div class="illus" aria-hidden="true">
+            <svg viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M40 210H280" stroke="#5A5A5E" stroke-width="2"/>
+              <path d="M92 210V150L160 108L228 150V210" stroke="#8E8E93" stroke-width="2.2"/>
+              <path d="M118 210V170H150V210" stroke="#8E8E93" stroke-width="2"/>
+              <path d="M170 168H204V194H170V168Z" stroke="#E86C3A" stroke-width="2"/>
+              <path d="M72 210L72 188M248 210L248 188" stroke="#8E8E93" stroke-width="2"/>
+              <path d="M58 188H262" stroke="#8E8E93" stroke-width="2"/>
+              <path d="M110 132L160 98L210 132" stroke="#E86C3A" stroke-width="2.4"/>
+              <path d="M58 228L92 210L126 228L160 210L194 228L228 210L262 228" stroke="#5A5A5E" stroke-width="1.8"/>
+              <circle cx="242" cy="126" r="14" stroke="#6E6E73" stroke-width="1.8"/>
+              <path d="M242 112V104M242 148V140M228 126H220M264 126H256" stroke="#6E6E73" stroke-width="1.8"/>
+              <path d="M24 244H296" stroke="#4A4A4E" stroke-width="1.5"/>
             </svg>
-            <div class="ring-center">84%</div>
           </div>
-        </div>
-        <div class="progress-bar-track"><div class="progress-bar-fill"></div></div>
-        <div class="progress-stats">
-          <span class="left"><span>42</span> / 50 Privé Nights</span>
-          <span class="right">8 nights to Obsidian</span>
-        </div>
-        <div class="milestones">
-          <div class="milestone"><span class="m-val">10</span><span class="m-lbl">Silver</span></div>
-          <div class="milestone"><span class="m-val">25</span><span class="m-lbl">Gold</span></div>
-          <div class="milestone current"><span class="m-val">50</span><span class="m-lbl">Obsidian</span></div>
+          <h1>Travel With Us</h1>
+          <p>Join for the benefits, stay for the rewards.</p>
+          <div class="actions">
+            <button class="btn-primary" onclick="openJoin()">Join Kreitton-M</button>
+            <button class="btn-text" onclick="openSignIn()">Sign In <span class="arrow">→</span></button>
+          </div>
         </div>
       </div>
 
-      <section class="section" style="padding-top:24px;">
-        <div class="section-head" style="margin-bottom:10px;">
-          <div><h2>Recent activity</h2></div>
-          <button class="link-btn" onclick="showToast('Full activity (demo)')">See all</button>
-        </div>
-        <div class="list-card" style="margin-top:0;">
-          <div class="list-row">
-            <div class="list-icon gold">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.8L12 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="list-text">
-              <span class="t">MERAKI New York</span>
-              <span class="s">Stay completed · Mar 10, 2026</span>
-            </div>
-            <div class="list-right positive">+3,240 pts</div>
+      <!-- Logged-in home -->
+      <div id="home-logged-in" class="hidden">
+        <div class="hero">
+          <img class="hero-bg" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=75" alt="Mountain landscape at sunset" />
+          <div class="hero-overlay"></div>
+          <div class="hero-top">
+            <div class="brand"><div class="brand-wordmark">KREITTON-M</div><div class="brand-underline"></div></div>
+            <button class="search-pill" onclick="goTab('book')">
+              <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16.2 16.2L20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Where can we take you?</span>
+            </button>
           </div>
-          <div class="list-row">
-            <div class="list-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16v10a2 2 0 01-2 2H6a2 2 0 01-2-2V7z" stroke="currentColor" stroke-width="1.5"/><path d="M8 7V5h8v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <div class="list-text">
-              <span class="t">Dining credit</span>
-              <span class="s">The MERAKI Amalfi New York · Feb 28</span>
-            </div>
-            <div class="list-right positive">+850 pts</div>
-          </div>
-          <div class="list-row">
-            <div class="list-icon coral">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 7v6l4 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/></svg>
-            </div>
-            <div class="list-text">
-              <span class="t">Points redeemed</span>
-              <span class="s">Award night · Feb 14</span>
-            </div>
-            <div class="list-right" style="color:#B56A5A;">−45,000 pts</div>
+          <div class="hero-content">
+            <div class="eyebrow">Member offer</div>
+            <h2>Up to 10,000 Bonus Points on 2+ Night Stays</h2>
+            <button class="book-link" onclick="goTab('book')">Book Now <span class="arrow">→</span></button>
           </div>
         </div>
-      </section>
+        <div class="member-bar">
+          <div class="hello">Hello, <span id="memberNameInline">Alex</span></div>
+          <button class="status" onclick="goTab('account')"><span id="memberNights">0</span> Nights • <span id="memberPoints">0</span> Pts <span aria-hidden="true">›</span></button>
+        </div>
 
-      <section class="section" style="padding-top:24px;">
-        <div class="section-head" style="margin-bottom:10px;">
-          <div><h2>Benefits &amp; more</h2></div>
-        </div>
-        <div class="list-card" style="margin-top:0;">
-          <button class="list-row" onclick="showToast('Award certificates (demo)')">
-            <div class="list-icon gold"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v10l-5-3-5 3V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
-            <div class="list-text"><span class="t">Award certificates</span><span class="s">2 sanctuary night awards available</span></div>
-            <div class="list-right"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
-          </button>
-          <button class="list-row" onclick="showToast('Member benefits (demo)')">
-            <div class="list-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="1.5"/><path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div class="list-text"><span class="t">Member benefits</span><span class="s">Privé Elite perks &amp; upgrades</span></div>
-            <div class="list-right"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
-          </button>
-          <button class="list-row" onclick="showToast('Saved properties (demo)')">
-            <div class="list-icon coral"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.4A4 4 0 0119 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.5"/></svg></div>
-            <div class="list-text"><span class="t">Saved properties</span><span class="s">6 sanctuaries saved</span></div>
-            <div class="list-right"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
-          </button>
-        </div>
-      </section>
-      <div class="spacer-24"></div>
+        <section class="section">
+          <div class="section-head">
+            <p class="section-kicker">Recommended for you</p>
+          </div>
+          <div class="h-scroll">
+            <article class="rec-card" onclick="openListing('global-rentals')">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=75" alt="Modern vacation home with pool" />
+              <div class="grad"></div>
+              <div class="content">
+                <div class="badge-lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M7.5 10V8.5a4.5 4.5 0 019 0V10" stroke="currentColor" stroke-width="1.7"/><rect x="5.5" y="10" width="13" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/></svg>Member Exclusive</div>
+                <h3>Earn 27K Bonus Points on Global Home Rentals</h3>
+              </div>
+            </article>
+            <article class="rec-card" onclick="openListing('resort-stays')">
+              <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1000&q=75" alt="Tropical resort pool" />
+              <div class="grad"></div>
+              <div class="content">
+                <div class="badge-lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M7.5 10V8.5a4.5 4.5 0 019 0V10" stroke="currentColor" stroke-width="1.7"/><rect x="5.5" y="10" width="13" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/></svg>Member Exclusive</div>
+                <h3>5,000 Bonus Points per Night on Resort Stays</h3>
+              </div>
+            </article>
+            <article class="rec-card" onclick="openListing('city-escapes')">
+              <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1000&q=75" alt="City skyline at dusk" />
+              <div class="grad"></div>
+              <div class="content">
+                <h3>City Escapes, Curated for You</h3>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" style="padding-bottom:8px;">
+          <div class="section-head">
+            <p class="section-kicker">Destinations to explore</p>
+          </div>
+          <div class="h-scroll">
+            <article class="dest-card" onclick="exploreDestination('London')">
+              <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1000&q=75" alt="London cityscape" />
+              <div class="grad"></div>
+              <div class="content"><h3>London</h3><p>Explore our hotels</p></div>
+            </article>
+            <article class="dest-card" onclick="exploreDestination('Hong Kong')">
+              <img src="https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format&fit=crop&w=1000&q=75" alt="Hong Kong skyline" />
+              <div class="grad"></div>
+              <div class="content"><h3>Hong Kong</h3><p>Explore our hotels</p></div>
+            </article>
+            <article class="dest-card" onclick="exploreDestination('Paris')">
+              <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=75" alt="Paris Eiffel Tower" />
+              <div class="grad"></div>
+              <div class="content"><h3>Paris</h3><p>Explore our hotels</p></div>
+            </article>
+          </div>
+        </section>
+      </div>
     </main>
 
-    <!-- ==================== BOTTOM NAV ==================== -->
-    <nav class="bottom-nav" aria-label="Main navigation">
-      <button class="nav-item active" data-tab="book" onclick="switchTab('book', this)">
-        <span class="nav-icon-wrap">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="M16.2 16.2L20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        </span>
-        <span class="label">Book</span>
+    <!-- ================= BOOK / EXPLORE ================= -->
+    <main class="screen" id="screen-book">
+      <div class="sticky-top top-safe px" style="padding-bottom:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;">
+          <div class="brand"><div class="brand-wordmark">KREITTON-M</div><div class="brand-underline"></div></div>
+          <button class="btn-text" id="bookAuthBtn" onclick="openSignIn()" style="padding-right:0;">Sign In <span class="arrow">→</span></button>
+        </div>
+        <div class="search-pill" style="gap:10px;">
+          <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16.2 16.2L20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="destinationSearch" type="text" placeholder="Where can we take you?" aria-label="Search destination" style="flex:1;background:transparent;color:#fff;font-size:15px;" />
+          <button id="clearSearch" onclick="clearSearch()" aria-label="Clear search" style="display:none;width:32px;height:32px;min-width:32px;color:#CFCFD2;font-size:20px;">×</button>
+        </div>
+      </div>
+
+      <div id="bookExplore">
+        <section class="section" style="padding-top:20px;">
+          <div class="section-head"><p class="section-kicker">Featured destinations</p></div>
+          <div class="h-scroll">
+            <article class="dest-card" onclick="exploreDestination('Cairo')">
+              <img src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=1000&q=75" alt="Cairo pyramids and city" />
+              <div class="grad"></div><div class="content"><h3>Cairo</h3><p>Explore our hotels</p></div>
+            </article>
+            <article class="dest-card" onclick="exploreDestination('Milan')">
+              <img src="https://images.unsplash.com/photo-1513581166391-887a96ddeafd?auto=format&fit=crop&w=1000&q=75" alt="Milan cathedral" />
+              <div class="grad"></div><div class="content"><h3>Milan</h3><p>Explore our hotels</p></div>
+            </article>
+            <article class="dest-card" onclick="exploreDestination('Barcelona')">
+              <img src="https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?auto=format&fit=crop&w=1000&q=75" alt="Barcelona beach and city" />
+              <div class="grad"></div><div class="content"><h3>Barcelona</h3><p>Explore our hotels</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <p class="section-kicker">Experience more with Kreitton-M</p>
+          </div>
+          <div class="h-scroll">
+            <article class="wide-card" onclick="showToast('Vacation Home Rentals (demo)')">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=75" alt="Vacation home rental interior" />
+              <div class="grad"></div>
+              <div class="content"><h3>Vacation Home Rentals</h3><p>Earn 27K Points on Home Stays.</p></div>
+            </article>
+            <article class="wide-card" onclick="showToast('Curated experiences (demo)')">
+              <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=75" alt="Resort pool experience" />
+              <div class="grad"></div>
+              <div class="content"><h3>Resort Experiences</h3><p>Make every stay feel unforgettable.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" style="padding-bottom:10px;">
+          <div class="section-head">
+            <h2 class="section-title">Explore Our Brands</h2>
+            <p class="section-sub">Over 30 Hotel Brands Worldwide</p>
+          </div>
+          <div class="brand-cat">Luxury</div>
+          <div class="brand-row"><span class="name">The Kreitton Collection</span><span class="mark serif">KC</span></div>
+          <div class="brand-row"><span class="name">St. Aurelia</span><span class="mark serif">St. A</span></div>
+          <div class="brand-row"><span class="name">Wavelength Hotels</span><span class="mark">W</span></div>
+          <div class="brand-row"><span class="name">Edition Noir</span><span class="mark">EN</span></div>
+          <div class="brand-row" style="border-bottom:none;"><span class="name">JW Meridian</span><span class="mark">JW</span></div>
+        </section>
+      </div>
+
+      <div id="bookResults" class="hidden">
+        <div style="padding:8px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <p id="resultsMeta" style="margin:0;color:#D7D7DA;font-size:14px;font-weight:600;">0 properties</p>
+          <button class="btn-text" onclick="clearSearch()" style="padding-right:0;">Clear search</button>
+        </div>
+        <div class="filter-row">
+          <button class="chip active" data-filter="all" onclick="setFilter('all', this)">All</button>
+          <button class="chip" data-filter="luxury" onclick="setFilter('luxury', this)">Luxury</button>
+          <button class="chip" data-filter="city" onclick="setFilter('city', this)">City</button>
+          <button class="chip" data-filter="resort" onclick="setFilter('resort', this)">Resort</button>
+        </div>
+        <div id="listingList"></div>
+      </div>
+    </main>
+
+    <!-- ================= TRIPS ================= -->
+    <main class="screen" id="screen-trips">
+      <div class="sticky-top top-safe px" style="padding-bottom:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+          <div class="brand"><div class="brand-wordmark">KREITTON-M</div><div class="brand-underline"></div></div>
+          <button class="btn-text" id="tripsAuthBtn" onclick="openSignIn()" style="padding-right:0;">Sign In <span class="arrow">→</span></button>
+        </div>
+      </div>
+
+      <div id="trips-logged-out">
+        <div class="onboard">
+          <div class="illus" aria-hidden="true">
+            <svg viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="84" y="92" width="98" height="132" rx="10" stroke="#8E8E93" stroke-width="2.2"/>
+              <path d="M118 92V76a15 15 0 0130 0v16" stroke="#8E8E93" stroke-width="2.2"/>
+              <path d="M100 132h66M100 156h66" stroke="#5E5E63" stroke-width="2"/>
+              <circle cx="133" cy="190" r="4" fill="#8E8E93"/>
+              <path d="M182 120l34 12-18 82-42-14 12-58" stroke="#E86C3A" stroke-width="2.4"/>
+              <path d="M190 134l22 8" stroke="#E86C3A" stroke-width="2"/>
+              <path d="M198 224h40" stroke="#5A5A5E" stroke-width="2"/>
+              <path d="M70 224h170" stroke="#4A4A4E" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <h1>Have a Great Trip</h1>
+          <p>Join now to save your trips, access Mobile Key, in-room dining and more.</p>
+          <div class="actions">
+            <button class="btn-primary" onclick="openJoin()">Join Kreitton-M</button>
+            <button class="btn-text" onclick="openSignIn()">Sign In <span class="arrow">→</span></button>
+            <button class="secondary-link" onclick="showToast('Find Existing Reservation (demo)')"><span>Find Existing Reservation</span> <span class="arrow">→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="trips-logged-in" class="hidden">
+        <div class="px" style="padding-top:8px;">
+          <h1 style="margin:0;font-size:clamp(30px,7.5vw,38px);font-weight:800;">Trips</h1>
+          <p style="margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.6;">Your upcoming stays, all in one place.</p>
+        </div>
+        <div class="listing" style="margin-top:18px;">
+          <div class="listing-img">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=75" alt="Hotel room" />
+          </div>
+          <div class="listing-body">
+            <div class="listing-brand">Kreitton Collection</div>
+            <h3 class="listing-name">Kreitton-M London Park</h3>
+            <p class="listing-loc">London, United Kingdom · Confirmation #KM884210</p>
+            <p class="listing-loc" style="margin-top:10px;color:#E6E6E8;">Apr 12 – Apr 15 · 1 Room, 2 Guests</p>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px;">
+              <button class="btn-primary" style="min-height:48px;font-size:14px;" onclick="openChat()">Chat With Front Desk</button>
+              <button class="chip" style="min-height:48px;border-radius:999px;" onclick="showToast('Mobile Key (demo)')">Mobile Key</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="trips-chat" class="hidden">
+        <div class="back-row">
+          <button class="back-btn" onclick="closeChat()" aria-label="Back">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <h2 class="page-h">Chats</h2>
+        </div>
+        <div class="chat-wrap">
+          <svg width="120" height="100" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+            <path d="M26 28h40a10 10 0 0110 10v14a10 10 0 01-10 10H44l-10 10V62a10 10 0 01-8-10V38a10 10 0 0110-10z" stroke="#E86C3A" stroke-width="2.6"/>
+            <path d="M54 18h40a10 10 0 0110 10v14a10 10 0 01-10 10H76l-8 8v-8H54a10 10 0 01-10-10V28a10 10 0 0110-10z" stroke="#E86C3A" stroke-width="2.6"/>
+          </svg>
+          <h2>No Existing Chats</h2>
+          <p>To start a new conversation or continue one from another device, tap Chat With Front Desk on the Trips tab.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= WISHLISTS ================= -->
+    <main class="screen" id="screen-wishlists">
+      <div class="sticky-top top-safe px" style="padding-bottom:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+          <div class="brand"><div class="brand-wordmark">KREITTON-M</div><div class="brand-underline"></div></div>
+          <button class="btn-text" id="wishAuthBtn" onclick="openSignIn()" style="padding-right:0;">Sign In <span class="arrow">→</span></button>
+        </div>
+      </div>
+
+      <div id="wishlists-logged-out">
+        <div class="onboard">
+          <div class="illus" aria-hidden="true">
+            <svg viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M70 210h180" stroke="#4A4A4E" stroke-width="1.6"/>
+              <path d="M160 92v72" stroke="#8E8E93" stroke-width="2.2"/>
+              <path d="M160 112c-18-28-56-30-78-10 24-2 48 10 62 34-30 0-58 10-74 34h90" fill="rgba(232,108,58,0.12)" stroke="#E86C3A" stroke-width="2.2"/>
+              <path d="M160 136c30 0 58 10 74 34h-74" fill="rgba(232,108,58,0.12)" stroke="#E86C3A" stroke-width="2.2"/>
+              <path d="M88 210l16-30h112l16 30" stroke="#8E8E93" stroke-width="2.2"/>
+              <path d="M116 180h88" stroke="#6E6E73" stroke-width="2"/>
+            </svg>
+          </div>
+          <h1>Endless Possibilities</h1>
+          <p>Adventure awaits. What's on your wishlist?</p>
+          <div class="actions">
+            <button class="btn-primary" onclick="openJoin()">Join Kreitton-M</button>
+            <button class="btn-text" onclick="openSignIn()">Sign In <span class="arrow">→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="wishlists-logged-in" class="hidden">
+        <div class="px" style="padding-top:8px;">
+          <h1 style="margin:0;font-size:clamp(30px,7.5vw,38px);font-weight:800;">Wishlists</h1>
+          <p style="margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.6;">Save properties you love and plan your next stay.</p>
+        </div>
+        <div id="wishlistItems"></div>
+        <div id="wishlistEmpty" class="wish-empty">
+          <h3>No saved properties yet</h3>
+          <p>Tap the heart on any hotel to save it here.</p>
+          <div style="max-width:280px;margin:18px auto 0;"><button class="btn-primary" onclick="goTab('book')">Explore hotels</button></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= ACCOUNT ================= -->
+    <main class="screen" id="screen-account">
+      <div class="sticky-top top-safe px" style="padding-bottom:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+          <div class="brand"><div class="brand-wordmark">KREITTON-M</div><div class="brand-underline"></div></div>
+          <button class="btn-text" id="accountAuthBtn" onclick="openSignIn()" style="padding-right:0;">Sign In <span class="arrow">→</span></button>
+        </div>
+      </div>
+
+      <div id="account-logged-out">
+        <div class="onboard">
+          <div class="illus" aria-hidden="true">
+            <svg viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M58 214h204" stroke="#4A4A4E" stroke-width="1.6"/>
+              <path d="M96 214v-46a10 10 0 0110-10h70v56" stroke="#8E8E93" stroke-width="2.2"/>
+              <path d="M176 158h48a10 10 0 0110 10v46" stroke="#8E8E93" stroke-width="2.2"/>
+              <path d="M108 174h42" stroke="#6E6E73" stroke-width="2"/>
+              <path d="M214 188h-20l6-30h20" stroke="#E86C3A" stroke-width="2.2"/>
+              <circle cx="126" cy="126" r="10" stroke="#8E8E93" stroke-width="2"/>
+              <path d="M104 158c2-12 10-18 22-18s20 6 22 18" stroke="#8E8E93" stroke-width="2"/>
+            </svg>
+          </div>
+          <h1>Instant Gratification</h1>
+          <p>Book faster with saved preferences, spend less with member rates.</p>
+          <div class="actions">
+            <button class="btn-primary" onclick="openJoin()">Join Kreitton-M</button>
+            <button class="btn-text" onclick="openSignIn()">Sign In <span class="arrow">→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="account-logged-in" class="hidden">
+        <div class="px" style="padding-top:8px;">
+          <p style="margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#D4D4D7;">Member account</p>
+          <h1 id="accountName" style="margin:0;font-size:clamp(30px,7.5vw,38px);font-weight:800;">Alex Morgan</h1>
+          <p id="accountEmail" style="margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.6;word-break:break-word;">alex.morgan@example.com</p>
+        </div>
+        <div class="member-bar" style="margin-top:20px;">
+          <div class="hello">Kreitton-M Member</div>
+          <div class="status"><span id="accountNights">0</span> Nights • <span id="accountPoints">0</span> Pts</div>
+        </div>
+        <div class="px" style="padding-top:22px;">
+          <div class="help-list" style="margin-top:0;border-top:none;">
+            <button class="help-row" style="width:100%;text-align:left;background:none;" onclick="showToast('Profile settings (demo)')">
+              <div><div class="t">Profile &amp; preferences</div><div class="s">Personal details, room preferences</div></div>
+              <div class="chev">›</div>
+            </button>
+            <button class="help-row" style="width:100%;text-align:left;background:none;" onclick="showToast('Payment methods (demo)')">
+              <div><div class="t">Payment methods</div><div class="s">Save cards for faster booking</div></div>
+              <div class="chev">›</div>
+            </button>
+            <button class="help-row" style="width:100%;text-align:left;background:none;" onclick="showToast('Privacy settings (demo)')">
+              <div><div class="t">Data Privacy Center</div><div class="s">Manage your data and privacy choices</div></div>
+              <div class="chev">›</div>
+            </button>
+          </div>
+          <div style="margin-top:24px;max-width:340px;">
+            <button class="btn-primary" onclick="signOut()">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= BOTTOM NAV ================= -->
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button class="nav-item active" data-tab="home" onclick="goTab('home')">
+        <span class="nav-indicator"></span>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-4.5v-5h-5v5H5a1 1 0 01-1-1v-9.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <span>Home</span>
       </button>
-      <button class="nav-item" data-tab="trips" onclick="switchTab('trips', this)">
-        <span class="nav-icon-wrap">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 7V5m10 2V5M4 10h16M6 7h12a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2V9a2 2 0 012-2z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        </span>
-        <span class="label">Trips</span>
+      <button class="nav-item" data-tab="book" onclick="goTab('book')">
+        <span class="nav-indicator"></span>
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16.2 16.2L20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Book</span>
       </button>
-      <button class="nav-item" data-tab="account" onclick="switchTab('account', this)">
-        <span class="nav-icon-wrap">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 12a3.5 3.5 0 100-7 3.5 3.5 0 000 7z" stroke="currentColor" stroke-width="1.7"/><path d="M5 19.5c0-3.2 3.1-5.5 7-5.5s7 2.3 7 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        </span>
-        <span class="label">Account</span>
+      <button class="nav-item" data-tab="trips" onclick="goTab('trips')">
+        <span class="nav-indicator"></span>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M8 7V5m8 2V5M4 10h16M7 7h10a2 2 0 012 2v9a2 2 0 01-2 2H7a2 2 0 01-2-2V9a2 2 0 012-2z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>Trips</span>
+      </button>
+      <button class="nav-item" data-tab="wishlists" onclick="goTab('wishlists')">
+        <span class="nav-indicator"></span>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.4A4 4 0 0119 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.7"/></svg>
+        <span>Wishlists</span>
+      </button>
+      <button class="nav-item" data-tab="account" onclick="goTab('account')">
+        <span class="nav-indicator"></span>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 12a3.5 3.5 0 100-7 3.5 3.5 0 000 7z" stroke="currentColor" stroke-width="1.7"/><path d="M5 19.5c0-3.2 3.1-5.5 7-5.5s7 2.3 7 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>Account</span>
       </button>
     </nav>
 
-    <!-- ==================== SEARCH BOTTOM SHEET ==================== -->
-    <div class="sheet-backdrop" id="searchSheet" onclick="sheetBackdropClick(event)">
-      <div class="sheet" role="dialog" aria-modal="true" aria-label="Search stays">
+    <!-- ================= SIGN IN MODAL ================= -->
+    <div class="modal-backdrop" id="signInModal" onclick="backdropClose(event,'signInModal')">
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="Sign in">
         <div class="sheet-handle"></div>
-        <div class="sheet-head">
-          <h3>Plan your stay</h3>
-          <button class="close-btn" onclick="closeSearch()" aria-label="Close">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <div class="modal-head">
+          <div><h2>Sign In</h2></div>
+          <button class="close-x" onclick="closeModal('signInModal')" aria-label="Close">×</button>
+        </div>
+        <div class="field">
+          <label for="signInEmail">Email or Member Number</label>
+          <div class="input-wrap"><input id="signInEmail" type="text" autocomplete="username" placeholder="Enter email or member number" /></div>
+        </div>
+        <div class="field">
+          <label for="signInPassword">Password</label>
+          <div class="input-wrap">
+            <input id="signInPassword" type="password" autocomplete="current-password" placeholder="Enter password" />
+            <button class="input-affix" type="button" onclick="togglePassword('signInPassword', this)" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div class="row-between">
+          <span class="lbl">Enable Biometrics</span>
+          <button class="toggle" id="bioToggleSignIn" role="switch" aria-checked="false" onclick="toggleSwitch(this)"></button>
+        </div>
+        <div id="signInError" class="error">Please enter your email/member number and password.</div>
+        <div style="margin-top:22px;">
+          <button class="btn-primary" onclick="handleSignIn()">Sign In</button>
+        </div>
+        <div class="help-list">
+          <button class="help-row" style="width:100%;text-align:left;background:none;" onclick="showToast('Account recovery (demo)')">
+            <div><div class="t">Need Help Signing In?</div></div><div class="chev">›</div>
+          </button>
+          <button class="help-row" style="width:100%;text-align:left;background:none;" onclick="closeModal('signInModal'); openJoin();">
+            <div><div class="t">Join Kreitton-M</div><div class="s">Enjoy our lowest rates, all the time.</div></div><div class="chev">›</div>
+          </button>
+          <button class="help-row" style="width:100%;text-align:left;background:none;border-bottom:none;" onclick="showToast('Data Privacy Center (demo)')">
+            <div><div class="t">Data Privacy Center</div></div><div class="chev">›</div>
           </button>
         </div>
+      </div>
+    </div>
 
-        <div class="field-group">
-          <label class="field-label" for="destInput">Destination</label>
-          <div class="field">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="color:#8A8A8E;flex-shrink:0;"><path d="M12 20s-6-5.2-6-9.5A6 6 0 0118 10.5C18 14.8 12 20 12 20z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10.5" r="2.3" stroke="currentColor" stroke-width="1.6"/></svg>
-            <input id="destInput" type="text" placeholder="Find your sanctuary" value="Tokyo, Japan" />
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-group">
-            <label class="field-label" for="checkInInput">Check-in</label>
-            <div class="field">
-              <input id="checkInInput" type="date" value="2026-03-21" />
-            </div>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="checkOutInput">Check-out</label>
-            <div class="field">
-              <input id="checkOutInput" type="date" value="2026-03-24" />
-            </div>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-group">
-            <span class="field-label">Rooms</span>
-            <div class="stepper">
-              <button class="stepper-btn" onclick="step('rooms', -1)" aria-label="Decrease rooms">−</button>
-              <span class="val" id="roomsVal">1</span>
-              <button class="stepper-btn" onclick="step('rooms', 1)" aria-label="Increase rooms">+</button>
-            </div>
-          </div>
-          <div class="field-group">
-            <span class="field-label">Guests</span>
-            <div class="stepper">
-              <button class="stepper-btn" onclick="step('guests', -1)" aria-label="Decrease guests">−</button>
-              <span class="val" id="guestsVal">2</span>
-              <button class="stepper-btn" onclick="step('guests', 1)" aria-label="Increase guests">+</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="toggle-row">
+    <!-- ================= JOIN MODAL ================= -->
+    <div class="modal-backdrop" id="joinModal" onclick="backdropClose(event,'joinModal')">
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="Join Kreitton-M">
+        <div class="sheet-handle"></div>
+        <div class="modal-head">
           <div>
-            <span class="t-title">Use Privé Points / Awards</span>
-            <span class="t-sub">Show rates in Privé points and sanctuary awards</span>
+            <h2>Join Kreitton-M</h2>
+            <p>All fields required unless otherwise noted.</p>
           </div>
-          <button class="toggle" id="pointsToggle" onclick="togglePoints()" role="switch" aria-checked="false" aria-label="Use points"></button>
+          <button class="close-x" onclick="closeModal('joinModal')" aria-label="Close">×</button>
         </div>
 
-        <button class="primary-btn" onclick="runSearch()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="M16.2 16.2L20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          Find stays
-        </button>
-        <div style="height:10px;"></div>
-        <button class="secondary-btn" onclick="closeSearch()">Cancel</button>
+        <div class="form-grid-2">
+          <div class="field"><label for="firstName">First Name</label><div class="input-wrap"><input id="firstName" type="text" autocomplete="given-name" placeholder="First name" /></div></div>
+          <div class="field"><label for="lastName">Last Name</label><div class="input-wrap"><input id="lastName" type="text" autocomplete="family-name" placeholder="Last name" /></div></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="country">Country/Region</label>
+            <div class="input-wrap">
+              <select id="country">
+                <option value="USA" selected>USA</option>
+                <option value="Canada">Canada</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="United Arab Emirates">United Arab Emirates</option>
+                <option value="France">France</option>
+                <option value="Uganda">Uganda</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="zip">Zip/Postal Code</label><div class="input-wrap"><input id="zip" type="text" autocomplete="postal-code" placeholder="Zip/Postal code" /></div></div>
+        </div>
+        <div class="field">
+          <span class="label">Mobile Phone</span>
+          <div class="phone-grid">
+            <div class="input-wrap">
+              <select id="phoneCode" aria-label="Country code">
+                <option value="+1" selected>+1</option>
+                <option value="+44">+44</option>
+                <option value="+33">+33</option>
+                <option value="+971">+971</option>
+                <option value="+256">+256</option>
+              </select>
+            </div>
+            <div class="input-wrap"><input id="phone" type="tel" autocomplete="tel" placeholder="Phone number" /></div>
+          </div>
+        </div>
+        <div class="field"><label for="joinEmail">Email Address</label><div class="input-wrap"><input id="joinEmail" type="email" autocomplete="email" placeholder="Email address" /></div></div>
+        <div class="field">
+          <label for="joinPassword">Password</label>
+          <div class="input-wrap"><input id="joinPassword" type="password" autocomplete="new-password" placeholder="Create password" /><button class="input-affix" type="button" onclick="togglePassword('joinPassword', this)">Show</button></div>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="input-wrap"><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Confirm password" /><button class="input-affix" type="button" onclick="togglePassword('confirmPassword', this)">Show</button></div>
+        </div>
+        <div class="row-between">
+          <span class="lbl">Enable Biometrics</span>
+          <button class="toggle" id="bioToggleJoin" role="switch" aria-checked="false" onclick="toggleSwitch(this)"></button>
+        </div>
+        <label class="check-row" style="cursor:pointer;">
+          <span class="checkbox" id="marketingCheck" role="checkbox" aria-checked="false" tabindex="0" onclick="toggleCheck(this)" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();toggleCheck(this);}"></span>
+          <p>Yes, I’d like to receive emails about Kreitton-M offers, news, and updates.</p>
+        </label>
+        <div id="joinError" class="error">Please complete all required fields. Passwords must match.</div>
+        <div style="margin-top:20px;">
+          <button class="btn-primary" onclick="handleJoin()">Join</button>
+        </div>
+        <div style="margin-top:10px;text-align:center;">
+          <button class="btn-text" onclick="closeModal('joinModal'); openSignIn();">Already a member? Sign In <span class="arrow">→</span></button>
+        </div>
       </div>
     </div>
 
@@ -1150,154 +751,302 @@
   </div>
 
   <script>
-    const state = { rooms: 1, guests: 2, usePoints: false };
+    const state = {
+      signedIn: false,
+      user: { firstName: 'Alex', lastName: 'Morgan', email: 'alex.morgan@example.com', nights: 0, points: 0 },
+      wishlist: [],
+      filter: 'all',
+      query: '',
+      activeTab: 'home'
+    };
 
-    function switchTab(tab, btn) {
+    const listings = [
+      { id:'km-london', name:'Kreitton-M London Park', brand:'Kreitton Collection', city:'London', country:'United Kingdom', type:'city', price:420, rating:4.8, img:'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=75' },
+      { id:'km-paris', name:'Kreitton-M Paris Riviera', brand:'St. Aurelia', city:'Paris', country:'France', type:'luxury', price:560, rating:4.9, img:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=75' },
+      { id:'km-hk', name:'Kreitton-M Hong Kong Harbour', brand:'JW Meridian', city:'Hong Kong', country:'China', type:'city', price:390, rating:4.7, img:'https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=1200&q=75' },
+      { id:'km-cairo', name:'Kreitton-M Cairo Nile', brand:'Kreitton Collection', city:'Cairo', country:'Egypt', type:'luxury', price:310, rating:4.6, img:'https://images.unsplash.com/photo-1553913861-c0fddf2619ee?auto=format&fit=crop&w=1200&q=75' },
+      { id:'km-milan', name:'Kreitton-M Milano Centrale', brand:'Edition Noir', city:'Milan', country:'Italy', type:'city', price:445, rating:4.7, img:'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&q=75' },
+      { id:'km-barcelona', name:'Kreitton-M Barcelona Coast', brand:'Wavelength Hotels', city:'Barcelona', country:'Spain', type:'resort', price:375, rating:4.8, img:'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1200&q=75' },
+      { id:'km-bali', name:'Kreitton-M Bali Sanctuary', brand:'St. Aurelia', city:'Bali', country:'Indonesia', type:'resort', price:480, rating:4.9, img:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=75' }
+    ];
+
+    function $(id){ return document.getElementById(id); }
+    function showToast(msg){
+      const t = $('toast'); t.textContent = msg; t.classList.add('show');
+      clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(()=>t.classList.remove('show'), 1800);
+    }
+
+    function goTab(tab){
+      state.activeTab = tab;
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById('screen-' + tab);
-      if (target) target.classList.add('active');
-      const navTab = (tab === 'search') ? 'book' : tab;
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === navTab));
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      const el = $('screen-' + tab);
+      if (el) el.classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === tab));
+      if (tab !== 'trips') closeChat(false);
+      window.scrollTo({top:0, behavior:'instant'});
+      if (tab === 'book') renderListings();
     }
 
-    function goHome() { switchTab('book', document.querySelector('[data-tab="book"]')); }
+    function updateAuthUI(){
+      const signedIn = state.signedIn;
+      $('home-logged-out').classList.toggle('hidden', signedIn);
+      $('home-logged-in').classList.toggle('hidden', !signedIn);
+      $('trips-logged-out').classList.toggle('hidden', signedIn);
+      $('trips-logged-in').classList.toggle('hidden', !signedIn);
+      $('wishlists-logged-out').classList.toggle('hidden', signedIn);
+      $('wishlists-logged-in').classList.toggle('hidden', !signedIn);
+      $('account-logged-out').classList.toggle('hidden', signedIn);
+      $('account-logged-in').classList.toggle('hidden', !signedIn);
 
-    function openSearch(prefill) {
-      if (prefill) document.getElementById('destInput').value = prefill;
-      document.getElementById('searchSheet').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeSearch() {
-      document.getElementById('searchSheet').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-    function sheetBackdropClick(e) {
-      if (e.target.id === 'searchSheet') closeSearch();
-    }
-
-    function step(key, delta) {
-      const min = key === 'rooms' ? 1 : 1;
-      const max = key === 'rooms' ? 8 : 10;
-      state[key] = Math.min(max, Math.max(min, state[key] + delta));
-      document.getElementById(key + 'Val').textContent = state[key];
-    }
-
-    function togglePoints() {
-      state.usePoints = !state.usePoints;
-      const el = document.getElementById('pointsToggle');
-      el.classList.toggle('on', state.usePoints);
-      el.setAttribute('aria-checked', String(state.usePoints));
-    }
-
-    function fmtDate(iso) {
-      if (!iso) return '';
-      const d = new Date(iso + 'T00:00:00');
-      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    }
-
-    function runSearch() {
-      const dest = document.getElementById('destInput').value.trim() || 'Tokyo, Japan';
-      const ci = document.getElementById('checkInInput').value;
-      const co = document.getElementById('checkOutInput').value;
-      const dateText = (ci && co) ? (fmtDate(ci) + ' – ' + fmtDate(co)) : 'Flexible dates';
-      document.getElementById('resultsWhere').textContent = dest;
-      document.getElementById('resultsWhen').textContent = dateText + ' · ' + state.rooms + ' Room' + (state.rooms > 1 ? 's' : '') + ' · ' + state.guests + ' Guest' + (state.guests > 1 ? 's' : '');
-      closeSearch();
-      switchTab('search', document.querySelector('[data-tab="book"]'));
-      // keep Book nav feeling natural but we show search screen; mark Book as active context
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === 'book'));
-      showToast(state.usePoints ? 'Showing Privé points & award rates' : 'Showing member cash rates');
-    }
-
-    function openProperty(name) {
-      document.getElementById('destInput').value = name;
-      openSearch();
-    }
-
-    function selectChip(el) {
-      const wasActive = el.classList.contains('active');
-      // "Sort" stays active as a baseline in this demo; toggle others
-      if (el.textContent.trim().includes('Sort')) return;
-      el.classList.toggle('active');
-      if (el.textContent.includes('Use Points')) {
-        state.usePoints = el.classList.contains('active');
-        const t = document.getElementById('pointsToggle');
-        t.classList.toggle('on', state.usePoints);
-        t.setAttribute('aria-checked', String(state.usePoints));
-        showToast(state.usePoints ? 'Privé points rates enabled' : 'Privé points rates hidden');
-      } else {
-        showToast(el.textContent.trim() + (el.classList.contains('active') ? ' filter applied (demo)' : ' filter removed'));
-      }
-    }
-
-    function switchTripTab(which, btn) {
-      ['upcoming','past','cancelled'].forEach(k => {
-        const el = document.getElementById('trip-' + k);
-        if (!el) return;
-        if (k === which) { el.style.display = ''; el.classList.toggle('show', k !== 'upcoming'); }
-        else { el.style.display = 'none'; el.classList.remove('show'); }
+      const authText = signedIn ? 'Signed In' : 'Sign In <span class="arrow">→</span>';
+      ['bookAuthBtn','tripsAuthBtn','wishAuthBtn','accountAuthBtn'].forEach(id => {
+        const b = $(id); if (!b) return;
+        if (signedIn) { b.innerHTML = 'Account'; b.onclick = () => goTab('account'); }
+        else { b.innerHTML = 'Sign In <span class="arrow">→</span>'; b.onclick = () => openSignIn(); }
       });
-      // special case: upcoming is a card block, others are empty-state blocks
-      document.getElementById('trip-upcoming').style.display = which === 'upcoming' ? '' : 'none';
-      document.getElementById('trip-past').classList.toggle('show', which === 'past');
-      document.getElementById('trip-cancelled').classList.toggle('show', which === 'cancelled');
-      document.querySelectorAll('.seg-tab').forEach(t => t.classList.toggle('active', t === btn));
+
+      $('memberNameInline').textContent = state.user.firstName || 'Member';
+      $('memberNights').textContent = state.user.nights;
+      $('memberPoints').textContent = state.user.points.toLocaleString();
+      $('accountNights').textContent = state.user.nights;
+      $('accountPoints').textContent = state.user.points.toLocaleString();
+      $('accountName').textContent = (state.user.firstName + ' ' + state.user.lastName).trim() || 'Member';
+      $('accountEmail').textContent = state.user.email || '';
+      renderWishlist();
     }
 
-    function toggleSave(btn) {
-      const svg = btn.querySelector('svg path');
-      const saved = btn.dataset.saved === '1';
-      if (saved) {
-        btn.dataset.saved = '0';
-        svg.setAttribute('fill', 'none');
-        svg.setAttribute('stroke', 'currentColor');
-        btn.style.color = '';
-        showToast('Removed from saved properties');
+    function openModal(id){ $(id).classList.add('open'); document.body.style.overflow='hidden'; }
+    function closeModal(id){ $(id).classList.remove('open'); if(!document.querySelector('.modal-backdrop.open')) document.body.style.overflow=''; }
+    function backdropClose(e,id){ if(e.target && e.target.id === id) closeModal(id); }
+    function openSignIn(){ $('signInError').classList.remove('show'); openModal('signInModal'); }
+    function openJoin(){ $('joinError').classList.remove('show'); openModal('joinModal'); }
+
+    function togglePassword(inputId, btn){
+      const input = $(inputId);
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Hide' : 'Show';
+    }
+    function toggleSwitch(el){
+      const on = !el.classList.contains('on');
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-checked', String(on));
+    }
+    function toggleCheck(el){
+      const on = !el.classList.contains('checked');
+      el.classList.toggle('checked', on);
+      el.setAttribute('aria-checked', String(on));
+      el.innerHTML = on ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '';
+    }
+
+    function handleSignIn(){
+      const email = $('signInEmail').value.trim();
+      const pass = $('signInPassword').value.trim();
+      if(!email || !pass){ $('signInError').classList.add('show'); return; }
+      $('signInError').classList.remove('show');
+      state.signedIn = true;
+      // Derive a friendly name from email if possible
+      if(email.includes('@')){
+        const name = email.split('@')[0].split(/[._-]/)[0];
+        if(name){ state.user.firstName = name.charAt(0).toUpperCase() + name.slice(1); }
+        state.user.email = email;
       } else {
-        btn.dataset.saved = '1';
-        svg.setAttribute('fill', '#C6A87C');
-        svg.setAttribute('stroke', '#C6A87C');
-        btn.style.color = '#C6A87C';
-        showToast('Saved to your properties');
+        state.user.email = 'member@kreitton-m.com';
       }
+      closeModal('signInModal');
+      updateAuthUI();
+      showToast('Signed in successfully');
+      goTab('home');
     }
 
-    let toastTimer;
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+    function handleJoin(){
+      const first = $('firstName').value.trim();
+      const last = $('lastName').value.trim();
+      const zip = $('zip').value.trim();
+      const phone = $('phone').value.trim();
+      const email = $('joinEmail').value.trim();
+      const pass = $('joinPassword').value;
+      const confirm = $('confirmPassword').value;
+      if(!first || !last || !zip || !phone || !email || !pass || !confirm || pass !== confirm){
+        $('joinError').classList.add('show'); return;
+      }
+      $('joinError').classList.remove('show');
+      state.user.firstName = first;
+      state.user.lastName = last;
+      state.user.email = email;
+      state.signedIn = true;
+      closeModal('joinModal');
+      updateAuthUI();
+      showToast('Welcome to Kreitton-M');
+      goTab('home');
     }
 
-    // Keyboard avoidance: keep focused inputs visible inside the sheet/on page.
-    function ensureVisible(el) {
-      if (!el) return;
-      setTimeout(() => {
-        try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (_) {}
-      }, 120);
+    function signOut(){
+      state.signedIn = false;
+      state.user = { firstName:'Alex', lastName:'Morgan', email:'alex.morgan@example.com', nights:0, points:0 };
+      updateAuthUI();
+      showToast('Signed out');
+      goTab('home');
     }
+
+    function getFilteredListings(){
+      const q = state.query.trim().toLowerCase();
+      return listings.filter(l => {
+        const matchQ = !q || [l.name,l.brand,l.city,l.country,l.type].join(' ').toLowerCase().includes(q);
+        const matchF = state.filter === 'all' || l.type === state.filter;
+        return matchQ && matchF;
+      });
+    }
+
+    function renderListings(){
+      const list = $('listingList');
+      const items = getFilteredListings();
+      $('resultsMeta').textContent = items.length + ' propert' + (items.length === 1 ? 'y' : 'ies') + (state.query ? ` for “${state.query}”` : '');
+      if(!items.length){
+        list.innerHTML = '<div class="wish-empty"><h3>No properties found</h3><p>Try a different destination or filter.</p></div>';
+        return;
+      }
+      list.innerHTML = items.map(l => {
+        const saved = state.wishlist.includes(l.id);
+        return `
+          <article class="listing">
+            <div class="listing-img">
+              <img src="${l.img}" alt="${l.name}" loading="lazy" />
+              <button class="save-btn ${saved ? 'saved' : ''}" aria-label="Save property" onclick="toggleWishlist('${l.id}')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.4A4 4 0 0119 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.7"/></svg>
+              </button>
+            </div>
+            <div class="listing-body">
+              <div class="listing-brand">${l.brand}</div>
+              <h3 class="listing-name">${l.name}</h3>
+              <p class="listing-loc">${l.city}, ${l.country}</p>
+              <div class="listing-foot">
+                <div class="price">$${l.price} <span>/ night</span></div>
+                <div class="rating"><svg width="14" height="14" viewBox="0 0 24 24" fill="#E8C96A"><path d="M12 4l2.6 5.3 5.9.8-4.3 4.1 1.1 5.8-5.3-2.9-5.3 2.9 1.1-5.8L3.5 10.1l5.9-.8L12 4z"/></svg>${l.rating}</div>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function setFilter(filter, btn){
+      state.filter = filter;
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+      renderListings();
+    }
+
+    function clearSearch(){
+      state.query = '';
+      $('destinationSearch').value = '';
+      $('clearSearch').style.display = 'none';
+      $('bookResults').classList.add('hidden');
+      $('bookExplore').classList.remove('hidden');
+      renderListings();
+    }
+
+    function exploreDestination(city){
+      state.query = city;
+      $('destinationSearch').value = city;
+      $('clearSearch').style.display = '';
+      $('bookExplore').classList.add('hidden');
+      $('bookResults').classList.remove('hidden');
+      goTab('book');
+      renderListings();
+    }
+
+    function openListing(kind){
+      // Show relevant results
+      if(kind === 'global-rentals') { exploreDestination('Bali'); showToast('Member exclusive offer (demo)'); }
+      else if(kind === 'resort-stays') { setFilter('resort', document.querySelector('[data-filter="resort"]')); state.query=''; $('destinationSearch').value=''; $('clearSearch').style.display='none'; $('bookExplore').classList.add('hidden'); $('bookResults').classList.remove('hidden'); goTab('book'); renderListings(); showToast('Resort stays (demo)'); }
+      else { goTab('book'); showToast('City escapes (demo)'); }
+    }
+
+    function toggleWishlist(id){
+      const idx = state.wishlist.indexOf(id);
+      if(idx >= 0) state.wishlist.splice(idx,1); else state.wishlist.push(id);
+      renderListings();
+      renderWishlist();
+      showToast(state.wishlist.includes(id) ? 'Saved to Wishlists' : 'Removed from Wishlists');
+    }
+
+    function renderWishlist(){
+      const wrap = $('wishlistItems');
+      const empty = $('wishlistEmpty');
+      const items = listings.filter(l => state.wishlist.includes(l.id));
+      empty.style.display = items.length ? 'none' : 'block';
+      wrap.innerHTML = items.map(l => `
+        <article class="listing">
+          <div class="listing-img">
+            <img src="${l.img}" alt="${l.name}" loading="lazy" />
+            <button class="save-btn saved" aria-label="Remove from wishlist" onclick="toggleWishlist('${l.id}')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.4A4 4 0 0119 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.7"/></svg>
+            </button>
+          </div>
+          <div class="listing-body">
+            <div class="listing-brand">${l.brand}</div>
+            <h3 class="listing-name">${l.name}</h3>
+            <p class="listing-loc">${l.city}, ${l.country}</p>
+          </div>
+        </article>`).join('');
+    }
+
+    function openChat(){
+      $('trips-logged-in').classList.add('hidden');
+      $('trips-chat').classList.remove('hidden');
+      window.scrollTo({top:0, behavior:'instant'});
+    }
+    function closeChat(scroll=true){
+      $('trips-chat').classList.add('hidden');
+      if(state.signedIn) $('trips-logged-in').classList.remove('hidden');
+      if(scroll) window.scrollTo({top:0, behavior:'instant'});
+    }
+
+    // Search input
+    $('destinationSearch').addEventListener('input', (e) => {
+      state.query = e.target.value;
+      $('clearSearch').style.display = state.query ? '' : 'none';
+      if(state.query.trim()){
+        $('bookExplore').classList.add('hidden');
+        $('bookResults').classList.remove('hidden');
+      } else {
+        $('bookExplore').classList.remove('hidden');
+        $('bookResults').classList.add('hidden');
+      }
+      renderListings();
+    });
+    $('destinationSearch').addEventListener('keydown', (e) => {
+      if(e.key === 'Enter'){ e.preventDefault(); renderListings(); $('destinationSearch').blur(); }
+    });
+
+    // Keyboard avoidance for inputs
     document.addEventListener('focusin', (e) => {
       const t = e.target;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA')) {
-        ensureVisible(t);
+        setTimeout(() => { try { t.scrollIntoView({block:'center', behavior:'smooth'}); } catch(_){} }, 120);
       }
     });
-    // Visual viewport adjustment for on-screen keyboard (mobile browsers / webviews)
     if (window.visualViewport) {
-      const sheet = document.getElementById('searchSheet');
       const onVV = () => {
-        const open = sheet && sheet.classList.contains('open');
-        if (!open) return;
-        const vv = window.visualViewport;
-        const offset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-        sheet.style.paddingBottom = offset > 0 ? (offset + 16) + 'px' : '';
+        document.querySelectorAll('.modal-backdrop.open .modal-sheet').forEach(sheet => {
+          const vv = window.visualViewport;
+          const offset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+          sheet.style.paddingBottom = offset > 0 ? (offset + 16) + 'px' : '';
+        });
       };
       window.visualViewport.addEventListener('resize', onVV);
       window.visualViewport.addEventListener('scroll', onVV);
     }
+
+    // Splash
+    window.addEventListener('load', () => {
+      updateAuthUI();
+      renderListings();
+      setTimeout(() => {
+        const s = $('splash');
+        s.style.opacity = '0';
+        setTimeout(() => s.style.display = 'none', 350);
+      }, 900);
+    });
   </script>
 </body>
 </html>

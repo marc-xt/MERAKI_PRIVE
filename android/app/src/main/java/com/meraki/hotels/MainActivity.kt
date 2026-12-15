@@ -87,7 +87,7 @@ class MainActivity : AppCompatActivity() {
         settings.cacheMode = WebSettings.LOAD_DEFAULT
         settings.allowFileAccess = true
         settings.allowContentAccess = true
-        settings.userAgentString = settings.userAgentString + " MerakiHotelsApp/1.0"
+        settings.userAgentString = settings.userAgentString + " KreittonMApp/1.0"
 
         CookieManager.getInstance().setAcceptCookie(true)
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)

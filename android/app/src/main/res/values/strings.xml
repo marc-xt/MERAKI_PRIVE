@@ -1,7 +1,7 @@
 <resources>
-    <string name="app_name">Meraki Hotels</string>
-    <string name="app_name_full">Meraki Hotels &amp; Resorts</string>
-    <string name="loading">Loading your sanctuary…</string>
+    <string name="app_name">Kreitton-M</string>
+    <string name="app_name_full">Kreitton-M</string>
+    <string name="loading">Loading your journey…</string>
     <string name="no_connection">No internet connection. Please check your network and try again.</string>
     <string name="retry">Retry</string>
 </resources>
