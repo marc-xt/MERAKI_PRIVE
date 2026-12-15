@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://meraki-hotels-resorts.vercel.app/sitemap.xml
