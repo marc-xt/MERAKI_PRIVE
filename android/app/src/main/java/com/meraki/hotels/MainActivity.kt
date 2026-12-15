@@ -189,14 +189,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadHome() {
         showSplash()
-        if (isNetworkAvailable()) {
-            triedLocalFallback = false
-            webView.loadUrl(REMOTE_URL)
-        } else {
-            // No network: load bundled local assets (UI will still render; remote images/fonts may be limited).
-            triedLocalFallback = true
-            webView.loadUrl(LOCAL_URL)
-        }
+        // Load the bundled Meraki mobile app UI for a fast, native-feeling experience.
+        triedLocalFallback = true
+        webView.loadUrl(LOCAL_URL)
     }
 
     private fun showSplash() {
