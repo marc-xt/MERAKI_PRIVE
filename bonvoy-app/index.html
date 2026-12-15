@@ -189,6 +189,55 @@
     .hidden{display:none !important}
     .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(16px);bottom:calc(var(--nav-h) + 18px + var(--safe-bottom));background:#F2F2F2;color:#1C1C1E;padding:12px 18px;border-radius:14px;font-size:13px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,0.35);z-index:120;opacity:0;pointer-events:none;transition:all .2s ease;max-width:calc(100vw - 40px);text-align:center}
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    /* Member hub / account */
+    .hub-wrap{padding:18px 20px 0}
+    .member-card{position:relative;border-radius:22px;padding:20px;background:linear-gradient(145deg,#3A3A3D 0%,#242426 45%,#5A3328 100%);border:1px solid #4A4A4E;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,0.28)}
+    .member-card:before{content:'';position:absolute;right:-20px;top:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(232,108,58,0.45) 0%,rgba(232,108,58,0) 70%)}
+    .member-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;position:relative}
+    .member-card .tier{font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#F2C1AE;margin-bottom:8px}
+    .member-card .name{font-size:clamp(24px,6vw,30px);font-weight:800;line-height:1.15;margin:0}
+    .member-card .num{margin-top:10px;font-size:13px;color:#E2E2E4;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .copy-btn{min-height:32px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);font-size:11px;font-weight:700;color:#fff}
+    .member-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;position:relative}
+    .stat{background:rgba(0,0,0,0.18);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:12px;min-width:0}
+    .stat .k{font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#D4D4D8;display:block;margin-bottom:6px}
+    .stat .v{font-size:20px;font-weight:800;color:#fff;display:block}
+    .stat .s{font-size:11px;color:#D8D8DB;margin-top:4px;display:block}
+    .progress-ring{width:58px;height:58px;border-radius:50%;background:conic-gradient(#E86C3A calc(var(--pct)*1%), rgba(255,255,255,0.12) 0);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .progress-ring span{width:44px;height:44px;border-radius:50%;background:#2F2B2A;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+    .hub-section{margin-top:20px;background:var(--bg-elev);border:1px solid #3A3A3E;border-radius:18px;overflow:hidden}
+    .hub-section-head{padding:16px 16px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .hub-section-head h3{margin:0;font-size:16px;font-weight:800}
+    .hub-section-head p{margin:5px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+    .hub-row{padding:14px 16px;border-bottom:1px solid #3B3B3F;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+    .hub-row:last-child{border-bottom:none}
+    .hub-row .l{min-width:0;flex:1}
+    .hub-row .t{display:block;font-size:14px;font-weight:700;color:#F2F2F2}
+    .hub-row .d{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5;overflow-wrap:break-word}
+    .hub-row .r{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .pill{padding:6px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase}
+    .pill.ok{background:rgba(52,199,89,0.14);color:#7EE09A;border:1px solid rgba(52,199,89,0.25)}
+    .pill.warn{background:rgba(255,69,58,0.12);color:#FF9A93;border:1px solid rgba(255,69,58,0.2)}
+    .mini-btn{min-height:36px;padding:8px 12px;border-radius:999px;background:#3A3A3E;border:1px solid #4A4A4F;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+    .mini-btn.white{background:#fff;color:#1C1C1E;border-color:#fff}
+    .field-inline{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;background:#242426;border:1px solid #444448;color:#fff;font-size:15px}
+    .field-inline::placeholder{color:#7E7E83}
+    .inline-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .strength{display:flex;gap:6px;margin-top:10px}
+    .strength span{flex:1;height:4px;border-radius:999px;background:#4A4A4E}
+    .strength span.on{background:var(--coral)}
+    .strength span.good{background:#34C759}
+    .pw-check{margin-top:10px;display:grid;gap:6px}
+    .pw-check div{font-size:12px;color:#A8A8AD}
+    .pw-check div.ok{color:#7EE09A}
+    .toast-banner{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(52,199,89,0.12);border:1px solid rgba(52,199,89,0.22);color:#CFF3D8;font-size:13px;font-weight:600;display:none}
+    .toast-banner.show{display:block}
+    .link-inline{color:#F1C2AE;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .subtle-link{font-size:13px;color:#CFCFD2;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+    .quick-demo{margin-top:12px;padding:14px;border-radius:14px;background:#242426;border:1px solid #3E3E42}
+    .quick-demo .t{font-size:13px;font-weight:700;color:#F2F2F2;margin:0 0 4px}
+    .quick-demo .s{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+
     /* Responsive */
     @media (max-width:380px){
       .px{padding-left:16px;padding-right:16px}
@@ -572,31 +621,111 @@
       </div>
 
       <div id="account-logged-in" class="hidden">
-        <div class="px" style="padding-top:8px;">
-          <p style="margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#D4D4D7;">Member account</p>
-          <h1 id="accountName" style="margin:0;font-size:clamp(30px,7.5vw,38px);font-weight:800;">Alex Morgan</h1>
-          <p id="accountEmail" style="margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.6;word-break:break-word;">alex.morgan@example.com</p>
-        </div>
-        <div class="member-bar" style="margin-top:20px;">
-          <div class="hello">Kreitton-M Member</div>
-          <div class="status"><span id="accountNights">0</span> Nights • <span id="accountPoints">0</span> Pts</div>
-        </div>
-        <div class="px" style="padding-top:22px;">
-          <div class="help-list" style="margin-top:0;border-top:none;">
-            <button class="help-row" style="width:100%;text-align:left;background:none;" onclick="showToast('Profile settings (demo)')">
-              <div><div class="t">Profile &amp; preferences</div><div class="s">Personal details, room preferences</div></div>
-              <div class="chev">›</div>
-            </button>
-            <button class="help-row" style="width:100%;text-align:left;background:none;" onclick="showToast('Payment methods (demo)')">
-              <div><div class="t">Payment methods</div><div class="s">Save cards for faster booking</div></div>
-              <div class="chev">›</div>
-            </button>
-            <button class="help-row" style="width:100%;text-align:left;background:none;" onclick="showToast('Privacy settings (demo)')">
-              <div><div class="t">Data Privacy Center</div><div class="s">Manage your data and privacy choices</div></div>
-              <div class="chev">›</div>
-            </button>
+        <div class="hub-wrap">
+          <div class="member-card">
+            <div class="member-card-top">
+              <div style="min-width:0;flex:1;">
+                <div class="tier" id="memberTierLabel">Member</div>
+                <h2 class="name" id="accountName">Alex Morgan</h2>
+                <div class="num">Member # <span id="memberNumberText">849 201 774</span> <button class="copy-btn" onclick="copyMemberNumber()">Copy</button></div>
+              </div>
+              <div class="progress-ring" id="nightsRing" style="--pct:0"><span id="nightsRingText">0</span></div>
+            </div>
+            <div class="member-stats">
+              <div class="stat"><span class="k">Points</span><span class="v" id="accountPoints">0</span><span class="s">Available</span></div>
+              <div class="stat"><span class="k">Nights</span><span class="v" id="accountNights">0</span><span class="s">This year</span></div>
+              <div class="stat"><span class="k">Tier</span><span class="v" id="tierShort" style="font-size:16px;">Member</span><span class="s" id="tierNext">Start your journey</span></div>
+            </div>
           </div>
-          <div style="margin-top:24px;max-width:340px;">
+          <div id="saveBanner" class="toast-banner">Saved</div>
+
+          <div class="hub-section">
+            <div class="hub-section-head">
+              <div><h3>Personal details</h3><p>Edit your profile. Changes save instantly.</p></div>
+              <span class="pill ok" id="emailVerifiedPill">Verified</span>
+            </div>
+            <div style="padding:14px 16px;display:grid;gap:10px;">
+              <div class="inline-grid">
+                <input class="field-inline" id="profileFirstName" placeholder="First name" autocomplete="given-name" />
+                <input class="field-inline" id="profileLastName" placeholder="Last name" autocomplete="family-name" />
+              </div>
+              <input class="field-inline" id="profileEmail" type="email" placeholder="Email address" autocomplete="email" />
+              <input class="field-inline" id="profilePhone" type="tel" placeholder="Mobile phone" autocomplete="tel" />
+              <div class="inline-grid">
+                <input class="field-inline" id="profileCity" placeholder="City / Address" autocomplete="address-level2" />
+                <input class="field-inline" id="profileCountry" placeholder="Country/Region" autocomplete="country-name" />
+              </div>
+              <input class="field-inline" id="profileDob" type="date" placeholder="Date of birth" />
+              <button class="btn-primary" style="min-height:48px;font-size:14px;" onclick="saveProfile()">Save profile</button>
+            </div>
+          </div>
+
+          <div class="hub-section">
+            <div class="hub-section-head"><div><h3>Travel &amp; stay preferences</h3><p>Applied automatically to future bookings.</p></div></div>
+            <div class="hub-row">
+              <div class="l"><span class="t">Bed type</span><span class="d">Your preferred room setup</span></div>
+              <div class="r"><select class="field-inline" id="prefBed" style="width:auto;min-width:140px;" onchange="savePreferences()"><option>King</option><option>Two Queens</option></select></div>
+            </div>
+            <div class="hub-row">
+              <div class="l"><span class="t">Room location</span><span class="d">Where you like to stay</span></div>
+              <div class="r"><select class="field-inline" id="prefRoom" style="width:auto;min-width:160px;" onchange="savePreferences()"><option>High Floor</option><option>Away from Elevator</option><option>No preference</option></select></div>
+            </div>
+            <div class="hub-row">
+              <div class="l"><span class="t">Pillow type</span><span class="d">Comfort preference</span></div>
+              <div class="r"><select class="field-inline" id="prefPillow" style="width:auto;min-width:140px;" onchange="savePreferences()"><option>Feather</option><option>Foam</option><option>Hypoallergenic</option></select></div>
+            </div>
+            <div class="hub-row">
+              <div class="l"><span class="t">Accessibility needs</span><span class="d">Mobility/accessible room requests</span></div>
+              <div class="r"><button class="toggle" id="prefAccess" role="switch" aria-checked="false" onclick="togglePref('accessibility')"></button></div>
+            </div>
+            <div class="hub-row">
+              <div class="l"><span class="t">Mobile Key auto-activation</span><span class="d">Enable mobile key when available</span></div>
+              <div class="r"><button class="toggle" id="prefMobileKey" role="switch" aria-checked="false" onclick="togglePref('mobileKey')"></button></div>
+            </div>
+          </div>
+
+          <div class="hub-section">
+            <div class="hub-section-head"><div><h3>Security &amp; sign-in</h3><p>Protect your account and devices.</p></div></div>
+            <div class="hub-row">
+              <div class="l"><span class="t">Password</span><span class="d" id="passwordMeta">Last updated recently</span></div>
+              <div class="r"><button class="mini-btn" onclick="openPasswordSheet()">Manage</button></div>
+            </div>
+            <div class="hub-row">
+              <div class="l"><span class="t">Biometric login</span><span class="d">Face ID / Fingerprint / Passkey</span></div>
+              <div class="r"><button class="toggle" id="prefBio" role="switch" aria-checked="false" onclick="togglePref('biometrics')"></button></div>
+            </div>
+            <div class="hub-row">
+              <div class="l"><span class="t">Two-factor authentication (2FA)</span><span class="d">Extra verification at sign-in</span></div>
+              <div class="r"><button class="toggle" id="pref2fa" role="switch" aria-checked="false" onclick="togglePref('twoFactor')"></button></div>
+            </div>
+            <div class="hub-row">
+              <div class="l"><span class="t">Active devices</span><span class="d" id="deviceMeta">This device • Active now</span></div>
+              <div class="r"><span class="pill ok">Active</span></div>
+            </div>
+          </div>
+
+          <div class="hub-section">
+            <div class="hub-section-head"><div><h3>Saved payment methods</h3><p>For faster 1-tap booking.</p></div></div>
+            <div id="paymentList"></div>
+            <div style="padding:14px 16px;">
+              <div class="inline-grid">
+                <input class="field-inline" id="cardName" placeholder="Name on card" autocomplete="cc-name" />
+                <input class="field-inline" id="cardNumber" placeholder="Card number" inputmode="numeric" autocomplete="cc-number" />
+              </div>
+              <div style="margin-top:10px;">
+                <button class="mini-btn white" onclick="addPaymentMethod()">Add card</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hub-section">
+            <div class="hub-section-head"><div><h3>Communication &amp; privacy</h3><p>Control what you hear from Kreitton-M.</p></div></div>
+            <div class="hub-row"><div class="l"><span class="t">Booking alerts</span><span class="d">Confirmations and stay updates</span></div><div class="r"><button class="toggle" id="prefBookingAlerts" role="switch" aria-checked="true" onclick="togglePref('bookingAlerts')"></button></div></div>
+            <div class="hub-row"><div class="l"><span class="t">Points activity</span><span class="d">Earnings and redemption updates</span></div><div class="r"><button class="toggle" id="prefPointsAlerts" role="switch" aria-checked="true" onclick="togglePref('pointsAlerts')"></button></div></div>
+            <div class="hub-row"><div class="l"><span class="t">Promotional offers</span><span class="d">Deals, news, and member offers</span></div><div class="r"><button class="toggle" id="prefPromoAlerts" role="switch" aria-checked="false" onclick="togglePref('promoAlerts')"></button></div></div>
+          </div>
+
+          <div style="margin-top:22px;max-width:340px;padding-bottom:10px;">
             <button class="btn-primary" onclick="signOut()">Sign Out</button>
           </div>
         </div>
@@ -637,38 +766,72 @@
       <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="Sign in">
         <div class="sheet-handle"></div>
         <div class="modal-head">
-          <div><h2>Sign In</h2></div>
+          <div><h2>Sign In</h2><p style="margin-top:8px;">Access your Kreitton-M member account.</p></div>
           <button class="close-x" onclick="closeModal('signInModal')" aria-label="Close">×</button>
         </div>
-        <div class="field">
-          <label for="signInEmail">Email or Member Number</label>
-          <div class="input-wrap"><input id="signInEmail" type="text" autocomplete="username" placeholder="Enter email or member number" /></div>
-        </div>
-        <div class="field">
-          <label for="signInPassword">Password</label>
-          <div class="input-wrap">
-            <input id="signInPassword" type="password" autocomplete="current-password" placeholder="Enter password" />
-            <button class="input-affix" type="button" onclick="togglePassword('signInPassword', this)" aria-label="Show password">Show</button>
+
+        <div id="signInMain">
+          <div id="bioQuickWrap" class="quick-demo hidden">
+            <p class="t">Biometric sign-in available</p>
+            <p class="s">Use your saved passkey/biometric unlock for this device.</p>
+            <button class="btn-primary" style="min-height:48px;font-size:14px;" onclick="handleBiometricSignIn()">Sign In with Biometrics</button>
+          </div>
+
+          <div class="field">
+            <label for="signInEmail">Email or Member Number</label>
+            <div class="input-wrap"><input id="signInEmail" type="text" autocomplete="username" placeholder="Email or 9-digit member number" /></div>
+          </div>
+          <div class="field">
+            <label for="signInPassword">Password</label>
+            <div class="input-wrap">
+              <input id="signInPassword" type="password" autocomplete="current-password" placeholder="Enter password" oninput="checkCaps(event,'capsWarn')" />
+              <button class="input-affix" type="button" onclick="togglePassword('signInPassword', this)" aria-label="Show password">Show</button>
+            </div>
+            <div id="capsWarn" class="error">Caps Lock appears to be on.</div>
+          </div>
+          <div class="row-between">
+            <span class="lbl">Enable Biometrics</span>
+            <button class="toggle" id="bioToggleSignIn" role="switch" aria-checked="false" onclick="toggleSwitch(this); persistBiometricPref(this)"></button>
+          </div>
+          <div id="signInError" class="error">Please enter your email/member number and password.</div>
+          <div style="margin-top:22px;display:grid;gap:10px;">
+            <button class="btn-primary" onclick="handleSignIn()">Sign In</button>
+            <button class="mini-btn" onclick="quickDemoSignIn()">Quick Demo Sign In</button>
+          </div>
+          <div class="help-list">
+            <button class="help-row" style="width:100%;text-align:left;background:none;" onclick="showRecovery()">
+              <div><div class="t">Need Help Signing In?</div></div><div class="chev">›</div>
+            </button>
+            <button class="help-row" style="width:100%;text-align:left;background:none;" onclick="closeModal('signInModal'); openJoin();">
+              <div><div class="t">Join Kreitton-M</div><div class="s">Enjoy our lowest rates, all the time.</div></div><div class="chev">›</div>
+            </button>
+            <button class="help-row" style="width:100%;text-align:left;background:none;border-bottom:none;" onclick="showToast('Data Privacy Center (demo)')">
+              <div><div class="t">Data Privacy Center</div></div><div class="chev">›</div>
+            </button>
           </div>
         </div>
-        <div class="row-between">
-          <span class="lbl">Enable Biometrics</span>
-          <button class="toggle" id="bioToggleSignIn" role="switch" aria-checked="false" onclick="toggleSwitch(this)"></button>
-        </div>
-        <div id="signInError" class="error">Please enter your email/member number and password.</div>
-        <div style="margin-top:22px;">
-          <button class="btn-primary" onclick="handleSignIn()">Sign In</button>
-        </div>
-        <div class="help-list">
-          <button class="help-row" style="width:100%;text-align:left;background:none;" onclick="showToast('Account recovery (demo)')">
-            <div><div class="t">Need Help Signing In?</div></div><div class="chev">›</div>
-          </button>
-          <button class="help-row" style="width:100%;text-align:left;background:none;" onclick="closeModal('signInModal'); openJoin();">
-            <div><div class="t">Join Kreitton-M</div><div class="s">Enjoy our lowest rates, all the time.</div></div><div class="chev">›</div>
-          </button>
-          <button class="help-row" style="width:100%;text-align:left;background:none;border-bottom:none;" onclick="showToast('Data Privacy Center (demo)')">
-            <div><div class="t">Data Privacy Center</div></div><div class="chev">›</div>
-          </button>
+
+        <div id="recoveryFlow" class="hidden">
+          <p style="margin:0 0 14px;color:#D5D5D8;font-size:14px;line-height:1.6;">Reset your password with a verification code.</p>
+          <div class="field">
+            <label for="recoveryEmail">Email or phone number</label>
+            <div class="input-wrap"><input id="recoveryEmail" type="text" placeholder="Enter email or phone" /></div>
+          </div>
+          <div id="recoveryStep2" class="hidden">
+            <div class="field">
+              <label for="recoveryCode">Verification code</label>
+              <div class="input-wrap"><input id="recoveryCode" type="text" inputmode="numeric" placeholder="6-digit code" /></div>
+            </div>
+            <div class="field">
+              <label for="recoveryNewPass">New password</label>
+              <div class="input-wrap"><input id="recoveryNewPass" type="password" placeholder="New password" /></div>
+            </div>
+          </div>
+          <div id="recoveryError" class="error">Please complete the required field.</div>
+          <div style="display:grid;gap:10px;margin-top:18px;">
+            <button class="btn-primary" id="recoveryActionBtn" onclick="handleRecovery()">Send verification code</button>
+            <button class="mini-btn" onclick="hideRecovery()">Back to Sign In</button>
+          </div>
         </div>
       </div>
     </div>
@@ -723,7 +886,13 @@
         <div class="field"><label for="joinEmail">Email Address</label><div class="input-wrap"><input id="joinEmail" type="email" autocomplete="email" placeholder="Email address" /></div></div>
         <div class="field">
           <label for="joinPassword">Password</label>
-          <div class="input-wrap"><input id="joinPassword" type="password" autocomplete="new-password" placeholder="Create password" /><button class="input-affix" type="button" onclick="togglePassword('joinPassword', this)">Show</button></div>
+          <div class="input-wrap"><input id="joinPassword" type="password" autocomplete="new-password" placeholder="Create password" oninput="updatePasswordStrength()" /><button class="input-affix" type="button" onclick="togglePassword('joinPassword', this)">Show</button></div>
+          <div class="strength" aria-hidden="true"><span id="pwBar1"></span><span id="pwBar2"></span><span id="pwBar3"></span></div>
+          <div class="pw-check" id="pwChecklist">
+            <div id="pwLen">• 8+ characters</div>
+            <div id="pwMix">• Upper/lowercase & number</div>
+            <div id="pwSym">• Symbol or longer passphrase</div>
+          </div>
         </div>
         <div class="field">
           <label for="confirmPassword">Confirm Password</label>
@@ -751,14 +920,55 @@
   </div>
 
   <script>
-    const state = {
+    const STORAGE_KEY = 'kreitton_m_app_v1';
+    const defaultState = () => ({
       signedIn: false,
-      user: { firstName: 'Alex', lastName: 'Morgan', email: 'alex.morgan@example.com', nights: 0, points: 0 },
+      user: {
+        firstName: 'Alex', lastName: 'Morgan', email: 'alex.morgan@example.com',
+        phone: '+1 555 204 8891', country: 'USA', city: 'Kampala', dob: '',
+        memberNumber: generateMemberNumber(), tier: 'Member', nights: 0, points: 0,
+        passwordUpdatedAt: new Date().toISOString()
+      },
+      prefs: {
+        bed: 'King', room: 'High Floor', pillow: 'Feather',
+        accessibility: false, mobileKey: true, biometrics: false, twoFactor: false,
+        bookingAlerts: true, pointsAlerts: true, promoAlerts: false
+      },
+      payments: [
+        { id: 'card1', brand: 'Visa', last4: '4242', name: 'Alex Morgan', default: true }
+      ],
+      devices: [{ name: 'This device', active: true }],
       wishlist: [],
       filter: 'all',
       query: '',
-      activeTab: 'home'
-    };
+      activeTab: 'home',
+      recoveryStep: 1
+    });
+
+    function generateMemberNumber(){
+      const n = String(Math.floor(100000000 + Math.random()*900000000));
+      return n.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
+    }
+    function loadState(){
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        return {
+          ...base, ...parsed,
+          user: { ...base.user, ...(parsed.user||{}) },
+          prefs: { ...base.prefs, ...(parsed.prefs||{}) },
+          payments: Array.isArray(parsed.payments) ? parsed.payments : base.payments,
+          devices: Array.isArray(parsed.devices) ? parsed.devices : base.devices,
+          wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : [],
+          signedIn: !!parsed.signedIn
+        };
+      } catch(e){ return defaultState(); }
+    }
+    function saveState(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+
+    let state = loadState();
 
     const listings = [
       { id:'km-london', name:'Kreitton-M London Park', brand:'Kreitton Collection', city:'London', country:'United Kingdom', type:'city', price:420, rating:4.8, img:'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=75' },
@@ -773,7 +983,12 @@
     function $(id){ return document.getElementById(id); }
     function showToast(msg){
       const t = $('toast'); t.textContent = msg; t.classList.add('show');
-      clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(()=>t.classList.remove('show'), 1800);
+      clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(()=>t.classList.remove('show'), 2000);
+    }
+    function showSaveBanner(msg='Saved'){
+      const b = $('saveBanner'); if(!b) return;
+      b.textContent = msg; b.classList.add('show');
+      clearTimeout(window.__saveTimer); window.__saveTimer = setTimeout(()=>b.classList.remove('show'), 1800);
     }
 
     function goTab(tab){
@@ -785,6 +1000,14 @@
       if (tab !== 'trips') closeChat(false);
       window.scrollTo({top:0, behavior:'instant'});
       if (tab === 'book') renderListings();
+      saveState();
+    }
+
+    function memberTier(nights){
+      if(nights >= 50) return {label:'Platinum Elite', short:'Platinum', next:'Top tier achieved', pct:100};
+      if(nights >= 25) return {label:'Gold Elite', short:'Gold', next:`${50-nights} nights to Platinum`, pct:Math.round((nights/50)*100)};
+      if(nights >= 10) return {label:'Silver Elite', short:'Silver', next:`${25-nights} nights to Gold`, pct:Math.round((nights/25)*100)};
+      return {label:'Member', short:'Member', next:`${10-nights} nights to Silver`, pct:Math.round((nights/10)*100)};
     }
 
     function updateAuthUI(){
@@ -798,27 +1021,63 @@
       $('account-logged-out').classList.toggle('hidden', signedIn);
       $('account-logged-in').classList.toggle('hidden', !signedIn);
 
-      const authText = signedIn ? 'Signed In' : 'Sign In <span class="arrow">→</span>';
       ['bookAuthBtn','tripsAuthBtn','wishAuthBtn','accountAuthBtn'].forEach(id => {
         const b = $(id); if (!b) return;
         if (signedIn) { b.innerHTML = 'Account'; b.onclick = () => goTab('account'); }
         else { b.innerHTML = 'Sign In <span class="arrow">→</span>'; b.onclick = () => openSignIn(); }
       });
 
+      const fullName = ((state.user.firstName||'') + ' ' + (state.user.lastName||'')).trim() || 'Member';
+      const tier = memberTier(state.user.nights || 0);
       $('memberNameInline').textContent = state.user.firstName || 'Member';
-      $('memberNights').textContent = state.user.nights;
-      $('memberPoints').textContent = state.user.points.toLocaleString();
-      $('accountNights').textContent = state.user.nights;
-      $('accountPoints').textContent = state.user.points.toLocaleString();
-      $('accountName').textContent = (state.user.firstName + ' ' + state.user.lastName).trim() || 'Member';
-      $('accountEmail').textContent = state.user.email || '';
+      $('memberNights').textContent = state.user.nights || 0;
+      $('memberPoints').textContent = (state.user.points || 0).toLocaleString();
+      $('accountNights').textContent = state.user.nights || 0;
+      $('accountPoints').textContent = (state.user.points || 0).toLocaleString();
+      $('accountName').textContent = fullName;
+      $('memberNumberText').textContent = state.user.memberNumber || generateMemberNumber();
+      $('memberTierLabel').textContent = tier.label;
+      $('tierShort').textContent = tier.short;
+      $('tierNext').textContent = tier.next;
+      $('nightsRing').style.setProperty('--pct', tier.pct);
+      $('nightsRingText').textContent = (state.user.nights || 0);
+
+      // profile fields
+      setVal('profileFirstName', state.user.firstName);
+      setVal('profileLastName', state.user.lastName);
+      setVal('profileEmail', state.user.email);
+      setVal('profilePhone', state.user.phone);
+      setVal('profileCity', state.user.city);
+      setVal('profileCountry', state.user.country);
+      setVal('profileDob', state.user.dob);
+      setVal('prefBed', state.prefs.bed);
+      setVal('prefRoom', state.prefs.room);
+      setVal('prefPillow', state.prefs.pillow);
+      syncToggle('prefAccess', state.prefs.accessibility);
+      syncToggle('prefMobileKey', state.prefs.mobileKey);
+      syncToggle('prefBio', state.prefs.biometrics);
+      syncToggle('pref2fa', state.prefs.twoFactor);
+      syncToggle('prefBookingAlerts', state.prefs.bookingAlerts);
+      syncToggle('prefPointsAlerts', state.prefs.pointsAlerts);
+      syncToggle('prefPromoAlerts', state.prefs.promoAlerts);
+      syncToggle('bioToggleSignIn', !!state.prefs.biometrics);
+
+      $('emailVerifiedPill').textContent = state.user.email ? 'Verified' : 'Unverified';
+      $('emailVerifiedPill').className = 'pill ' + (state.user.email ? 'ok' : 'warn');
+      $('deviceMeta').textContent = (state.devices && state.devices[0] ? state.devices[0].name : 'This device') + ' • Active now';
+      $('passwordMeta').textContent = state.user.passwordUpdatedAt ? 'Last updated ' + new Date(state.user.passwordUpdatedAt).toLocaleDateString() : 'Set a password';
+
       renderWishlist();
+      renderPayments();
+      maybeShowBioQuickSignIn();
     }
+    function setVal(id, v){ const el=$(id); if(el && el.value !== (v||'')) el.value = v||''; }
+    function syncToggle(id, on){ const el=$(id); if(!el) return; el.classList.toggle('on', !!on); el.setAttribute('aria-checked', String(!!on)); }
 
     function openModal(id){ $(id).classList.add('open'); document.body.style.overflow='hidden'; }
     function closeModal(id){ $(id).classList.remove('open'); if(!document.querySelector('.modal-backdrop.open')) document.body.style.overflow=''; }
     function backdropClose(e,id){ if(e.target && e.target.id === id) closeModal(id); }
-    function openSignIn(){ $('signInError').classList.remove('show'); openModal('signInModal'); }
+    function openSignIn(){ $('signInError').classList.remove('show'); $('capsWarn').classList.remove('show'); hideRecovery(); openModal('signInModal'); maybeShowBioQuickSignIn(); }
     function openJoin(){ $('joinError').classList.remove('show'); openModal('joinModal'); }
 
     function togglePassword(inputId, btn){
@@ -838,55 +1097,218 @@
       el.setAttribute('aria-checked', String(on));
       el.innerHTML = on ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '';
     }
+    function checkCaps(e, warnId){
+      const warn = $(warnId);
+      if(!warn) return;
+      const caps = e.getModifierState && e.getModifierState('CapsLock');
+      warn.classList.toggle('show', !!caps);
+    }
 
-    function handleSignIn(){
-      const email = $('signInEmail').value.trim();
-      const pass = $('signInPassword').value.trim();
-      if(!email || !pass){ $('signInError').classList.add('show'); return; }
-      $('signInError').classList.remove('show');
+    function persistBiometricPref(el){
+      state.prefs.biometrics = el.classList.contains('on');
+      saveState();
+      showToast(state.prefs.biometrics ? 'Biometrics enabled for this device' : 'Biometrics disabled');
+    }
+    function maybeShowBioQuickSignIn(){
+      const wrap = $('bioQuickWrap');
+      if(!wrap) return;
+      const can = !!state.prefs.biometrics && !!localStorage.getItem(STORAGE_KEY);
+      wrap.classList.toggle('hidden', !can || state.signedIn);
+    }
+    function handleBiometricSignIn(){
+      if(!state.prefs.biometrics) return showToast('Enable biometrics first');
       state.signedIn = true;
-      // Derive a friendly name from email if possible
-      if(email.includes('@')){
-        const name = email.split('@')[0].split(/[._-]/)[0];
-        if(name){ state.user.firstName = name.charAt(0).toUpperCase() + name.slice(1); }
-        state.user.email = email;
+      saveState(); closeModal('signInModal'); updateAuthUI(); showToast('Signed in with biometrics'); goTab('home');
+    }
+    function quickDemoSignIn(){
+      $('signInEmail').value = state.user.email || 'alex.morgan@example.com';
+      $('signInPassword').value = 'Kreitton123!';
+      handleSignIn(true);
+    }
+
+    function normalizeMemberNumber(v){ return (v||'').replace(/\D/g,'').slice(0,9); }
+    function formatMemberNumber(v){
+      const d = normalizeMemberNumber(v);
+      return d.replace(/(\d{3})(?=\d)/g, '$1 ').trim();
+    }
+
+    function handleSignIn(isDemo){
+      const raw = $('signInEmail').value.trim();
+      const pass = $('signInPassword').value.trim();
+      if(!raw || !pass){ $('signInError').classList.add('show'); return; }
+      $('signInError').classList.remove('show');
+      const digits = normalizeMemberNumber(raw);
+      if(digits.length === 9){
+        state.user.memberNumber = formatMemberNumber(digits);
+      } else if(raw.includes('@')){
+        state.user.email = raw;
+        const name = raw.split('@')[0].split(/[._-]/)[0];
+        if(name && (!state.user.firstName || state.user.firstName==='Alex')) state.user.firstName = name.charAt(0).toUpperCase()+name.slice(1);
       } else {
-        state.user.email = 'member@kreitton-m.com';
+        state.user.email = raw;
       }
+      // enable biometrics if toggled at sign-in
+      state.prefs.biometrics = $('bioToggleSignIn').classList.contains('on');
+      state.signedIn = true;
+      state.user.passwordUpdatedAt = state.user.passwordUpdatedAt || new Date().toISOString();
+      saveState();
       closeModal('signInModal');
       updateAuthUI();
-      showToast('Signed in successfully');
+      showToast(isDemo ? 'Welcome back to Kreitton-M' : 'Signed in successfully');
       goTab('home');
+    }
+
+    function showRecovery(){ $('signInMain').classList.add('hidden'); $('recoveryFlow').classList.remove('hidden'); $('recoveryError').classList.remove('show'); }
+    function hideRecovery(){ $('recoveryFlow').classList.add('hidden'); $('signInMain').classList.remove('hidden'); $('recoveryStep2').classList.add('hidden'); $('recoveryActionBtn').textContent='Send verification code'; state.recoveryStep=1; }
+    function handleRecovery(){
+      if(state.recoveryStep === 1){
+        const v = $('recoveryEmail').value.trim();
+        if(!v){ $('recoveryError').classList.add('show'); return; }
+        $('recoveryError').classList.remove('show');
+        $('recoveryStep2').classList.remove('hidden');
+        $('recoveryActionBtn').textContent='Reset password';
+        state.recoveryStep = 2;
+        showToast('Verification code sent (demo: 123456)');
+      } else {
+        const code = $('recoveryCode').value.trim();
+        const np = $('recoveryNewPass').value.trim();
+        if(code.length < 4 || np.length < 8){ $('recoveryError').textContent='Enter the code and a new password (8+ characters).'; $('recoveryError').classList.add('show'); return; }
+        $('recoveryError').classList.remove('show');
+        state.user.passwordUpdatedAt = new Date().toISOString();
+        saveState();
+        hideRecovery();
+        showToast('Password reset successful. Please sign in.');
+      }
+    }
+
+    function passwordScore(p){
+      let s = 0;
+      if(p.length >= 8) s++;
+      if(/[a-z]/.test(p) && /[A-Z]/.test(p) && /\d/.test(p)) s++;
+      if(/[^A-Za-z0-9]/.test(p) || p.length >= 12) s++;
+      return s;
+    }
+    function updatePasswordStrength(){
+      const p = $('joinPassword').value || '';
+      const score = passwordScore(p);
+      ['pwBar1','pwBar2','pwBar3'].forEach((id,i)=>{
+        const el=$(id); el.className = i < score ? (score===3?'good':'on') : '';
+      });
+      $('pwLen').className = p.length >= 8 ? 'ok' : '';
+      $('pwMix').className = (/[a-z]/.test(p) && /[A-Z]/.test(p) && /\d/.test(p)) ? 'ok' : '';
+      $('pwSym').className = (/[^A-Za-z0-9]/.test(p) || p.length >= 12) ? 'ok' : '';
     }
 
     function handleJoin(){
       const first = $('firstName').value.trim();
       const last = $('lastName').value.trim();
+      const country = $('country').value;
       const zip = $('zip').value.trim();
       const phone = $('phone').value.trim();
       const email = $('joinEmail').value.trim();
       const pass = $('joinPassword').value;
       const confirm = $('confirmPassword').value;
-      if(!first || !last || !zip || !phone || !email || !pass || !confirm || pass !== confirm){
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const phoneOk = phone.replace(/\D/g,'').length >= 7;
+      if(!first || !last || !zip || !phoneOk || !emailOk || passwordScore(pass) < 2 || pass !== confirm){
+        $('joinError').textContent = !emailOk ? 'Please enter a valid email address.' : (!phoneOk ? 'Please enter a valid phone number.' : (pass !== confirm ? 'Passwords must match.' : 'Please complete all required fields.'));
         $('joinError').classList.add('show'); return;
       }
       $('joinError').classList.remove('show');
       state.user.firstName = first;
       state.user.lastName = last;
+      state.user.country = country;
+      state.user.city = state.user.city || '';
+      state.user.phone = $('phoneCode').value + ' ' + phone;
       state.user.email = email;
+      state.user.memberNumber = generateMemberNumber();
+      state.user.passwordUpdatedAt = new Date().toISOString();
+      state.prefs.biometrics = $('bioToggleJoin').classList.contains('on');
+      state.prefs.promoAlerts = $('marketingCheck').classList.contains('checked');
       state.signedIn = true;
+      saveState();
       closeModal('joinModal');
       updateAuthUI();
-      showToast('Welcome to Kreitton-M');
+      showToast(`Welcome to Kreitton-M, ${first}!`);
       goTab('home');
     }
 
     function signOut(){
       state.signedIn = false;
-      state.user = { firstName:'Alex', lastName:'Morgan', email:'alex.morgan@example.com', nights:0, points:0 };
+      saveState();
       updateAuthUI();
       showToast('Signed out');
       goTab('home');
+    }
+
+    function copyMemberNumber(){
+      const text = state.user.memberNumber || '';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(()=>showToast('Member number copied')).catch(()=>fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+    function fallbackCopy(text){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); showToast('Member number copied');}catch(e){showToast('Member number: '+text);} document.body.removeChild(ta); }
+
+    function saveProfile(){
+      state.user.firstName = $('profileFirstName').value.trim() || state.user.firstName;
+      state.user.lastName = $('profileLastName').value.trim() || state.user.lastName;
+      const email = $('profileEmail').value.trim();
+      if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showToast('Please enter a valid email'); return; }
+      state.user.email = email;
+      state.user.phone = $('profilePhone').value.trim();
+      state.user.city = $('profileCity').value.trim();
+      state.user.country = $('profileCountry').value.trim();
+      state.user.dob = $('profileDob').value;
+      saveState(); updateAuthUI(); showSaveBanner('Profile saved'); showToast('Saved');
+    }
+    function savePreferences(){
+      state.prefs.bed = $('prefBed').value;
+      state.prefs.room = $('prefRoom').value;
+      state.prefs.pillow = $('prefPillow').value;
+      saveState(); showSaveBanner('Preferences saved');
+    }
+    function togglePref(key){
+      const map = { accessibility:'prefAccess', mobileKey:'prefMobileKey', biometrics:'prefBio', twoFactor:'pref2fa', bookingAlerts:'prefBookingAlerts', pointsAlerts:'prefPointsAlerts', promoAlerts:'prefPromoAlerts' };
+      const id = map[key]; if(!id) return;
+      const el = $(id); const on = !el.classList.contains('on');
+      el.classList.toggle('on', on); el.setAttribute('aria-checked', String(on));
+      state.prefs[key] = on;
+      if(key==='biometrics') syncToggle('bioToggleSignIn', on);
+      saveState();
+      showSaveBanner('Preference updated');
+    }
+
+    function renderPayments(){
+      const wrap = $('paymentList');
+      if(!wrap) return;
+      if(!state.payments.length){ wrap.innerHTML = '<div class="hub-row"><div class="l"><span class="t">No saved cards</span><span class="d">Add a card for 1-tap booking.</span></div></div>'; return; }
+      wrap.innerHTML = state.payments.map(p => `
+        <div class="hub-row">
+          <div class="l"><span class="t">${p.brand} •••• ${p.last4}</span><span class="d">${p.name}${p.default ? ' • Default for express booking' : ''}</span></div>
+          <div class="r">${p.default ? '<span class="pill ok">Default</span>' : `<button class="mini-btn" onclick="setDefaultPayment('${p.id}')">Set default</button>`}</div>
+        </div>`).join('');
+    }
+    function addPaymentMethod(){
+      const name = $('cardName').value.trim() || ((state.user.firstName+' '+state.user.lastName).trim());
+      const num = $('cardNumber').value.replace(/\D/g,'');
+      if(num.length < 12){ showToast('Enter a valid card number (demo)'); return; }
+      const last4 = num.slice(-4);
+      const brand = num.startsWith('4') ? 'Visa' : (num.startsWith('5') ? 'Mastercard' : 'Card');
+      state.payments.push({ id:'card'+Date.now(), brand, last4, name, default: state.payments.length===0 });
+      $('cardNumber').value=''; $('cardName').value='';
+      saveState(); renderPayments(); showSaveBanner('Card saved');
+    }
+    function setDefaultPayment(id){
+      state.payments = state.payments.map(p => ({...p, default: p.id===id}));
+      saveState(); renderPayments(); showSaveBanner('Default payment updated');
+    }
+
+    function openPasswordSheet(){
+      const np = prompt('Enter a new password (8+ characters):');
+      if(np === null) return;
+      if((np||'').length < 8){ showToast('Password must be at least 8 characters'); return; }
+      state.user.passwordUpdatedAt = new Date().toISOString();
+      saveState(); updateAuthUI(); showSaveBanner('Password updated');
     }
 
     function getFilteredListings(){
@@ -955,7 +1377,6 @@
     }
 
     function openListing(kind){
-      // Show relevant results
       if(kind === 'global-rentals') { exploreDestination('Bali'); showToast('Member exclusive offer (demo)'); }
       else if(kind === 'resort-stays') { setFilter('resort', document.querySelector('[data-filter="resort"]')); state.query=''; $('destinationSearch').value=''; $('clearSearch').style.display='none'; $('bookExplore').classList.add('hidden'); $('bookResults').classList.remove('hidden'); goTab('book'); renderListings(); showToast('Resort stays (demo)'); }
       else { goTab('book'); showToast('City escapes (demo)'); }
@@ -964,6 +1385,7 @@
     function toggleWishlist(id){
       const idx = state.wishlist.indexOf(id);
       if(idx >= 0) state.wishlist.splice(idx,1); else state.wishlist.push(id);
+      saveState();
       renderListings();
       renderWishlist();
       showToast(state.wishlist.includes(id) ? 'Saved to Wishlists' : 'Removed from Wishlists');
@@ -972,6 +1394,7 @@
     function renderWishlist(){
       const wrap = $('wishlistItems');
       const empty = $('wishlistEmpty');
+      if(!wrap || !empty) return;
       const items = listings.filter(l => state.wishlist.includes(l.id));
       empty.style.display = items.length ? 'none' : 'block';
       wrap.innerHTML = items.map(l => `
@@ -996,7 +1419,7 @@
       window.scrollTo({top:0, behavior:'instant'});
     }
     function closeChat(scroll=true){
-      $('trips-chat').classList.add('hidden');
+      const chat = $('trips-chat'); if(chat) chat.classList.add('hidden');
       if(state.signedIn) $('trips-logged-in').classList.remove('hidden');
       if(scroll) window.scrollTo({top:0, behavior:'instant'});
     }
@@ -1018,6 +1441,15 @@
       if(e.key === 'Enter'){ e.preventDefault(); renderListings(); $('destinationSearch').blur(); }
     });
 
+    // Auto-format member number input when typing 9 digits
+    $('signInEmail').addEventListener('input', (e) => {
+      const raw = e.target.value;
+      const digits = raw.replace(/\D/g,'');
+      if(digits.length > 0 && digits.length <= 9 && /^[\d\s]+$/.test(raw.trim())){
+        e.target.value = formatMemberNumber(digits);
+      }
+    });
+
     // Keyboard avoidance for inputs
     document.addEventListener('focusin', (e) => {
       const t = e.target;
@@ -1037,15 +1469,20 @@
       window.visualViewport.addEventListener('scroll', onVV);
     }
 
-    // Splash
+    // Splash + hydration
     window.addEventListener('load', () => {
+      // ensure member number exists
+      if(!state.user.memberNumber) state.user.memberNumber = generateMemberNumber();
       updateAuthUI();
       renderListings();
+      // restore tab (default home)
+      goTab(state.activeTab || 'home');
+      // If signed in, no onboarding flash (already handled by state)
       setTimeout(() => {
         const s = $('splash');
         s.style.opacity = '0';
         setTimeout(() => s.style.display = 'none', 350);
-      }, 900);
+      }, 700);
     });
   </script>
 </body>
